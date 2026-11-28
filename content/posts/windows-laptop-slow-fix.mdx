@@ -1,0 +1,75 @@
+---
+title: "Windows 11 Laptop Running Slow? 6 Fast Fixes That Work"
+slug: "windows-laptop-slow-fix"
+description: "Is your Windows 10 or 11 laptop lagging and booting slowly? Speed up your PC in minutes using Startup manager, Disk Cleanup, and built-in repair commands."
+tags:
+  - windows-11
+  - laptop-slow
+  - pc-speed
+  - powershell
+date: "2026-11-15"
+updated: "2026-11-28"
+author: "ByteFixer Team"
+image: "/images/posts/windows-laptop-slow.svg"
+imageAlt: "Windows 11 laptop speed optimization and troubleshooting guide"
+quickAnswer: "Open Task Manager (Ctrl + Shift + Esc) and disable unnecessary Startup apps, delete Windows temporary files (%temp%), and set Power Mode to 'Balanced' or 'Best Performance'. If system files are corrupted, run 'sfc /scannow' in an elevated Command Prompt."
+featured: true
+draft: false
+faq:
+  - question: "Does a full C: drive make Windows slow?"
+    answer: "Yes. Windows needs at least 15–20GB of free space on the C: drive for virtual memory (pagefile), temporary caches, and system updates."
+  - question: "Do I need a third-party antivirus alongside Windows Defender?"
+    answer: "For most users, Microsoft Defender is more than enough. Many free third-party antivirus tools consume heavy CPU and RAM in the background, slowing down your laptop."
+  - question: "What is the best upgrade for an older slow laptop?"
+    answer: "If your laptop still uses a mechanical HDD, upgrading to an NVMe or SATA SSD gives the biggest performance boost—cutting boot times from 2 minutes to under 15 seconds."
+---
+
+Does your laptop take several minutes to boot or freeze when you open a few browser tabs? Before buying a new computer, try these **6 proven Windows fixes** to restore your PC's speed.
+
+## 1. Disable Heavy Startup Apps
+
+Every time you turn on your laptop, apps like Teams, OneDrive, Steam, and Spotify launch automatically in the background.
+
+1. Press **`Ctrl + Shift + Esc`** to open **Task Manager**.
+2. Click the **Startup apps** tab on the left sidebar.
+3. Right-click any non-essential app marked **Enabled** and choose **Disable**.
+
+> [!TIP]
+> Keep your audio drivers, Windows Security, and touchpad drivers enabled—everything else can usually be disabled safely.
+
+## 2. Clean Temporary Files and System Junk
+
+1. Press **`Windows + R`**, type `%temp%`, and press Enter.
+2. Press **`Ctrl + A`** to select all files and **`Shift + Delete`** to remove them (skip any files currently in use).
+3. Next, open **Settings > System > Storage > Temporary files** and run **Windows Update Cleanup**.
+
+## 3. Repair Corrupted Windows System Files
+
+Corrupted system files after an update can cause 100% disk or CPU usage.
+
+Search for `cmd` in the Start Menu, click **Run as administrator**, and run these commands:
+
+```powershell
+# Run System File Checker and DISM health restore
+sfc /scannow
+DISM /Online /Cleanup-Image /RestoreHealth
+```
+
+Wait 5–10 minutes for the scan to finish, then restart your laptop.
+
+## 4. Optimize Power Mode and Visual Effects
+
+1. Open **Settings > System > Power & battery**.
+2. Set **Power mode** to **Best performance** when plugged in, or **Balanced** on battery.
+3. Search for `Adjust the appearance and performance of Windows` and select **Adjust for best performance** if your laptop has limited RAM.
+
+## 5. Enable Browser Memory Saver
+
+In Chrome or Edge, turn on **Memory Saver** (`chrome://settings/performance`). It automatically frees RAM from inactive background tabs.
+
+> [!WARNING]
+> Avoid downloading random "PC Speed Booster" or "Driver Updater" software—they often bundle adware and slow down your system further.
+
+## 6. Install Pending Windows Updates and Check RAM/SSD
+
+Check **Settings > Windows Update** for driver and performance patches. If your laptop only has 4GB of RAM, upgrading to 8GB or 16GB (along with an SSD) is the best long-term fix.

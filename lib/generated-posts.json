@@ -1,14 +1,203 @@
 [
   {
-    "fileName": "phone-storage-full-solutions.mdx",
-    "raw": "---\ntitle: \"Phone Storage Full? 7 Easy Ways to Free Up Space Fast\"\nslug: \"phone-storage-full-solutions\"\ndescription: \"Getting constant 'Storage Space Running Out' warnings on Android? Free up 5GB+ of space in 5 minutes without deleting your important photos.\"\ntags:\n  - android\n  - storage-full\n  - phone-hang\n  - whatsapp-media\ndate: \"2026-11-10\"\nupdated: \"2026-11-28\"\nauthor: \"ByteFixer Team\"\nimage: \"/images/posts/phone-storage-full.svg\"\nimageAlt: \"Android phone storage full warning fix guide illustration\"\nquickAnswer: \"Open WhatsApp Settings > Storage and data > Manage storage to delete large forwarded videos, clear temporary cache for Chrome and Instagram, and run 'Free up space' in Google Photos. This immediately frees 3GB to 8GB without deleting your personal photos.\"\nfeatured: true\ndraft: false\nfaq:\n  - question: \"Does clearing app cache delete my account or photos?\"\n    answer: \"No. App cache only stores temporary files. Tapping 'Clear Cache' will never log you out or delete your chats and saved photos. Just avoid tapping 'Clear Data' or 'Clear Storage'.\"\n  - question: \"Why does 'Other' or 'System' storage take up so much space?\"\n    answer: \"Other storage usually holds WhatsApp sent media, Telegram downloads, and old system update files. You can safely clean these using the Files by Google app.\"\n  - question: \"Should I install third-party RAM or storage cleaner apps?\"\n    answer: \"No. Most third-party cleaner apps show intrusive ads and drain your battery in the background. Android's built-in Storage Manager and Files by Google are all you need.\"\n---\n\nIf your Android phone keeps showing **\"Storage Space Running Out\"** and you cannot install or update apps, you do not need to delete your favorite photos and videos.\n\nFollow these **7 tested solutions** below to reclaim several gigabytes of space in under 5 minutes.\n\n## 1. Clean Hidden WhatsApp Media\n\nIn many phones, over 40% of storage is consumed by auto-downloaded WhatsApp videos and forwarded media.\n\n1. Open WhatsApp and go to **Settings > Storage and data > Manage storage**.\n2. Tap **Larger than 5 MB** and **Forwarded many times**.\n3. Select unnecessary videos and delete them.\n\n> [!TIP]\n> Go to WhatsApp **Settings > Storage and data > Media auto-download** and disable auto-download on mobile data so group videos do not fill up your phone automatically.\n\n## 2. Clear Cache of Heavy Apps (Safe Method)\n\nSocial and streaming apps like Instagram, YouTube, Chrome, and Spotify can accumulate 1GB–3GB of temporary cache over time.\n\n1. Open your phone's **Settings > Apps > See all apps**.\n2. Select Chrome, Instagram, or YouTube.\n3. Tap **Storage & cache** and press **Clear cache**.\n\n> [!WARNING]\n> Do not tap **Clear storage / Clear data** by mistake, as that will sign you out and reset the app's local settings.\n\n## 3. Use Google Photos \"Free Up Space\"\n\nIf your photos are already backed up to Google Photos, you do not need duplicate full-size copies stored locally.\n\n1. Open the **Google Photos** app.\n2. Tap your **Profile Picture** in the top-right corner.\n3. Select **Free up space on this device**.\n4. Safely remove local copies of photos that are already backed up in the cloud.\n\n## 4. Remove Duplicates and Junk with Files by Google\n\nGoogle's official **Files by Google** app cleans junk files without ads or bloatware.\n\n1. Open or install **Files by Google** from the Play Store.\n2. Tap the **Clean** tab at the bottom.\n3. Review and remove **Junk files**, **Duplicate files**, and **Large files**.\n\n## 5. Empty the Trash / Recently Deleted Folder\n\nDeleting photos from your Gallery moves them to a **Trash / Recently Deleted** folder for 30 days, where they still occupy space.\n\n- **Google Photos:** Library > Trash > Empty trash.\n- **Samsung / Xiaomi Gallery:** Albums > Trash / Deleted items > Clear all.\n\n## 6. Check Offline Downloads in Streaming Apps\n\nApps like YouTube, Netflix, and Spotify store offline HD videos and playlists inside your internal storage. Open each app's **Downloads** tab and remove watched movies or old playlists.\n\n## 7. Advanced Tip: Trim App Caches via ADB (PC Method)\n\nIf you use Developer Options and ADB on your computer, you can trim app caches across your device with a single command:\n\n```bash\n# Trim up to 4GB of app cache on a connected Android device\nadb shell pm trim-caches 4G\n```\n\n> [!NOTE]\n> If you have a 64GB phone, try to keep at least **5GB–6GB of free space** available at all times so Android runs smoothly without lagging.\n"
+    "title": "Phone Storage Full? 7 Easy Ways to Free Up Space Fast",
+    "slug": "phone-storage-full-solutions",
+    "description": "Getting constant 'Storage Space Running Out' warnings on Android? Free up 5GB+ of space in 5 minutes without deleting your important photos.",
+    "tags": [
+      "android",
+      "storage-full",
+      "phone-hang",
+      "whatsapp-media"
+    ],
+    "date": "2026-11-10",
+    "updated": "2026-11-28",
+    "author": "ByteFixer Team",
+    "image": "/images/posts/phone-storage-full.svg",
+    "imageAlt": "Android phone storage full warning fix guide illustration",
+    "quickAnswer": "Open WhatsApp Settings > Storage and data > Manage storage to delete large forwarded videos, clear temporary cache for Chrome and Instagram, and run 'Free up space' in Google Photos. This immediately frees 3GB to 8GB without deleting your personal photos.",
+    "faq": [
+      {
+        "question": "Does clearing app cache delete my account or photos?",
+        "answer": "No. App cache only stores temporary files. Tapping 'Clear Cache' will never log you out or delete your chats and saved photos. Just avoid tapping 'Clear Data' or 'Clear Storage'."
+      },
+      {
+        "question": "Why does 'Other' or 'System' storage take up so much space?",
+        "answer": "Other storage usually holds WhatsApp sent media, Telegram downloads, and old system update files. You can safely clean these using the Files by Google app."
+      },
+      {
+        "question": "Should I install third-party RAM or storage cleaner apps?",
+        "answer": "No. Most third-party cleaner apps show intrusive ads and drain your battery in the background. Android's built-in Storage Manager and Files by Google are all you need."
+      }
+    ],
+    "featured": true,
+    "draft": false,
+    "readingTime": "3 min read",
+    "contentHtml": "<p>If your Android phone keeps showing <strong>\"Storage Space Running Out\"</strong> and you cannot install or update apps, you do not need to delete your favorite photos and videos.</p>\n<p>Follow these <strong>7 tested solutions</strong> below to reclaim several gigabytes of space in under 5 minutes.</p>\n<h2 id=\"1-clean-hidden-whatsapp-media\"><a class=\"heading-anchor\" href=\"#1-clean-hidden-whatsapp-media\">1. Clean Hidden WhatsApp Media</a></h2>\n<p>In many phones, over 40% of storage is consumed by auto-downloaded WhatsApp videos and forwarded media.</p>\n<ol>\n<li>Open WhatsApp and go to <strong>Settings > Storage and data > Manage storage</strong>.</li>\n<li>Tap <strong>Larger than 5 MB</strong> and <strong>Forwarded many times</strong>.</li>\n<li>Select unnecessary videos and delete them.</li>\n</ol>\n<div class=\"callout callout-tip\" role=\"note\"><p class=\"callout-title\">Pro Tip</p><p>Go to WhatsApp <strong>Settings > Storage and data > Media auto-download</strong> and disable auto-download on mobile data so group videos do not fill up your phone automatically.</p>\n</div>\n<h2 id=\"2-clear-cache-of-heavy-apps-safe-method\"><a class=\"heading-anchor\" href=\"#2-clear-cache-of-heavy-apps-safe-method\">2. Clear Cache of Heavy Apps (Safe Method)</a></h2>\n<p>Social and streaming apps like Instagram, YouTube, Chrome, and Spotify can accumulate 1GB–3GB of temporary cache over time.</p>\n<ol>\n<li>Open your phone's <strong>Settings > Apps > See all apps</strong>.</li>\n<li>Select Chrome, Instagram, or YouTube.</li>\n<li>Tap <strong>Storage &#x26; cache</strong> and press <strong>Clear cache</strong>.</li>\n</ol>\n<div class=\"callout callout-warning\" role=\"note\"><p class=\"callout-title\">Warning</p><p>Do not tap <strong>Clear storage / Clear data</strong> by mistake, as that will sign you out and reset the app's local settings.</p>\n</div>\n<h2 id=\"3-use-google-photos-free-up-space\"><a class=\"heading-anchor\" href=\"#3-use-google-photos-free-up-space\">3. Use Google Photos \"Free Up Space\"</a></h2>\n<p>If your photos are already backed up to Google Photos, you do not need duplicate full-size copies stored locally.</p>\n<ol>\n<li>Open the <strong>Google Photos</strong> app.</li>\n<li>Tap your <strong>Profile Picture</strong> in the top-right corner.</li>\n<li>Select <strong>Free up space on this device</strong>.</li>\n<li>Safely remove local copies of photos that are already backed up in the cloud.</li>\n</ol>\n<h2 id=\"4-remove-duplicates-and-junk-with-files-by-google\"><a class=\"heading-anchor\" href=\"#4-remove-duplicates-and-junk-with-files-by-google\">4. Remove Duplicates and Junk with Files by Google</a></h2>\n<p>Google's official <strong>Files by Google</strong> app cleans junk files without ads or bloatware.</p>\n<ol>\n<li>Open or install <strong>Files by Google</strong> from the Play Store.</li>\n<li>Tap the <strong>Clean</strong> tab at the bottom.</li>\n<li>Review and remove <strong>Junk files</strong>, <strong>Duplicate files</strong>, and <strong>Large files</strong>.</li>\n</ol>\n<h2 id=\"5-empty-the-trash--recently-deleted-folder\"><a class=\"heading-anchor\" href=\"#5-empty-the-trash--recently-deleted-folder\">5. Empty the Trash / Recently Deleted Folder</a></h2>\n<p>Deleting photos from your Gallery moves them to a <strong>Trash / Recently Deleted</strong> folder for 30 days, where they still occupy space.</p>\n<ul>\n<li><strong>Google Photos:</strong> Library > Trash > Empty trash.</li>\n<li><strong>Samsung / Xiaomi Gallery:</strong> Albums > Trash / Deleted items > Clear all.</li>\n</ul>\n<h2 id=\"6-check-offline-downloads-in-streaming-apps\"><a class=\"heading-anchor\" href=\"#6-check-offline-downloads-in-streaming-apps\">6. Check Offline Downloads in Streaming Apps</a></h2>\n<p>Apps like YouTube, Netflix, and Spotify store offline HD videos and playlists inside your internal storage. Open each app's <strong>Downloads</strong> tab and remove watched movies or old playlists.</p>\n<h2 id=\"7-advanced-tip-trim-app-caches-via-adb-pc-method\"><a class=\"heading-anchor\" href=\"#7-advanced-tip-trim-app-caches-via-adb-pc-method\">7. Advanced Tip: Trim App Caches via ADB (PC Method)</a></h2>\n<p>If you use Developer Options and ADB on your computer, you can trim app caches across your device with a single command:</p>\n<figure data-rehype-pretty-code-figure=\"\"><pre tabindex=\"0\" data-language=\"bash\" data-theme=\"github-light\"><code data-language=\"bash\" data-theme=\"github-light\" style=\"display: grid;\"><span data-line=\"\"><span style=\"color:#6A737D\"># Trim up to 4GB of app cache on a connected Android device</span></span>\n<span data-line=\"\"><span style=\"color:#6F42C1\">adb</span><span style=\"color:#032F62\"> shell</span><span style=\"color:#032F62\"> pm</span><span style=\"color:#032F62\"> trim-caches</span><span style=\"color:#032F62\"> 4G</span></span></code></pre></figure>\n<div class=\"callout callout-note\" role=\"note\"><p class=\"callout-title\">Note</p><p>If you have a 64GB phone, try to keep at least <strong>5GB–6GB of free space</strong> available at all times so Android runs smoothly without lagging.</p>\n</div>",
+    "headings": [
+      {
+        "id": "1-clean-hidden-whatsapp-media",
+        "text": "1. Clean Hidden WhatsApp Media",
+        "level": 2
+      },
+      {
+        "id": "2-clear-cache-of-heavy-apps-safe-method",
+        "text": "2. Clear Cache of Heavy Apps (Safe Method)",
+        "level": 2
+      },
+      {
+        "id": "3-use-google-photos-free-up-space",
+        "text": "3. Use Google Photos \"Free Up Space\"",
+        "level": 2
+      },
+      {
+        "id": "4-remove-duplicates-and-junk-with-files-by-google",
+        "text": "4. Remove Duplicates and Junk with Files by Google",
+        "level": 2
+      },
+      {
+        "id": "5-empty-the-trash--recently-deleted-folder",
+        "text": "5. Empty the Trash / Recently Deleted Folder",
+        "level": 2
+      },
+      {
+        "id": "6-check-offline-downloads-in-streaming-apps",
+        "text": "6. Check Offline Downloads in Streaming Apps",
+        "level": 2
+      },
+      {
+        "id": "7-advanced-tip-trim-app-caches-via-adb-pc-method",
+        "text": "7. Advanced Tip: Trim App Caches via ADB (PC Method)",
+        "level": 2
+      }
+    ]
   },
   {
-    "fileName": "whatsapp-backup-stuck-fix.mdx",
-    "raw": "---\ntitle: \"WhatsApp Chat Backup Stuck at 99%? 5 Working Solutions\"\nslug: \"whatsapp-backup-stuck-fix\"\ndescription: \"WhatsApp backup stuck on 'Preparing Google Drive backup' or 99%? Follow these 5 proven fixes on Android and iPhone to complete your chat backup fast.\"\ntags:\n  - whatsapp\n  - google-drive\n  - chat-backup\n  - android\ndate: \"2026-11-20\"\nupdated: \"2026-11-28\"\nauthor: \"ByteFixer Team\"\nimage: \"/images/posts/whatsapp-backup-stuck.svg\"\nimageAlt: \"WhatsApp chat backup stuck on preparing or 99 percent fix guide\"\nquickAnswer: \"WhatsApp backups usually get stuck due to full Google Drive storage, an unstable connection, or large video files. Turn off 'Include videos', re-link your Google account, and run the backup over a stable Wi-Fi network.\"\nfeatured: true\ndraft: false\nfaq:\n  - question: \"Will turning off 'Include videos' delete my chat messages?\"\n    answer: \"No. All your text messages, voice notes, documents, and photos will still be backed up. Only large video files are skipped, making the backup up to 10x smaller and faster.\"\n  - question: \"My 15GB Google Drive is full. What should I do?\"\n    answer: \"Open Google One to clean large Gmail attachments and Google Photos trash, or link a secondary Gmail account specifically for your WhatsApp backup.\"\n  - question: \"Where is the local WhatsApp backup saved on Android?\"\n    answer: \"On Android, local backups are stored in Internal Storage > Android > media > com.whatsapp > WhatsApp > Databases.\"\n---\n\nSwitching to a new phone or reinstalling WhatsApp, but your chat backup is stuck on **\"Preparing Google Drive backup\"** or **99%**? This is a very common issue when your backup grows larger than 2GB.\n\n## 1. Check Your Google Drive Free Storage\n\nEvery free Google account shares **15GB** across Gmail, Google Photos, and Google Drive. If your Drive is nearly full, WhatsApp backups will stall at 99%.\n\n1. Open the **Google Drive** app on your phone.\n2. Tap the menu icon and check **Storage**.\n3. Make sure you have at least **2x more free space** than your WhatsApp backup size.\n\n## 2. Turn Off \"Include Videos\"\n\nIn 90% of cases, backups freeze while trying to upload large video files.\n\n1. Open WhatsApp **Settings > Chats > Chat backup**.\n2. Toggle **Include videos** to **OFF**.\n3. Tap **Back up** again.\n\n> [!TIP]\n> Important videos are usually already saved in your phone's Gallery or Google Photos, so excluding them from WhatsApp backup keeps your chat backup small and fast.\n\n## 3. Re-Link Your Google Account\n\nAn expired Google Play Services token can silently block uploads.\n\n1. In **Chat backup** settings, tap **Google Account**.\n2. Select a different account or re-select your primary Gmail account and grant permissions when prompted.\n\n## 4. Disable Battery Saver and Background Restrictions\n\nWhen **Battery Saver** is active, Android pauses background uploads as soon as your screen turns off.\n\n- Go to **Settings > Apps > WhatsApp > Mobile data & Wi-Fi** and enable **Background data**.\n- Set **Battery** usage to **Unrestricted** until the backup completes.\n\n## 5. Update WhatsApp and Google Play Services\n\nOpen the Play Store or App Store and update **WhatsApp** to the latest version to fix known cloud backup bugs.\n\n> [!NOTE]\n> If you are moving to a new phone and cloud backup still fails, use WhatsApp's built-in **Transfer chats** feature (**Settings > Chats > Transfer chats**) to move your entire chat history over local Wi-Fi without Google Drive.\n"
+    "title": "WhatsApp Chat Backup Stuck at 99%? 5 Working Solutions",
+    "slug": "whatsapp-backup-stuck-fix",
+    "description": "WhatsApp backup stuck on 'Preparing Google Drive backup' or 99%? Follow these 5 proven fixes on Android and iPhone to complete your chat backup fast.",
+    "tags": [
+      "whatsapp",
+      "google-drive",
+      "chat-backup",
+      "android"
+    ],
+    "date": "2026-11-20",
+    "updated": "2026-11-28",
+    "author": "ByteFixer Team",
+    "image": "/images/posts/whatsapp-backup-stuck.svg",
+    "imageAlt": "WhatsApp chat backup stuck on preparing or 99 percent fix guide",
+    "quickAnswer": "WhatsApp backups usually get stuck due to full Google Drive storage, an unstable connection, or large video files. Turn off 'Include videos', re-link your Google account, and run the backup over a stable Wi-Fi network.",
+    "faq": [
+      {
+        "question": "Will turning off 'Include videos' delete my chat messages?",
+        "answer": "No. All your text messages, voice notes, documents, and photos will still be backed up. Only large video files are skipped, making the backup up to 10x smaller and faster."
+      },
+      {
+        "question": "My 15GB Google Drive is full. What should I do?",
+        "answer": "Open Google One to clean large Gmail attachments and Google Photos trash, or link a secondary Gmail account specifically for your WhatsApp backup."
+      },
+      {
+        "question": "Where is the local WhatsApp backup saved on Android?",
+        "answer": "On Android, local backups are stored in Internal Storage > Android > media > com.whatsapp > WhatsApp > Databases."
+      }
+    ],
+    "featured": true,
+    "draft": false,
+    "readingTime": "2 min read",
+    "contentHtml": "<p>Switching to a new phone or reinstalling WhatsApp, but your chat backup is stuck on <strong>\"Preparing Google Drive backup\"</strong> or <strong>99%</strong>? This is a very common issue when your backup grows larger than 2GB.</p>\n<h2 id=\"1-check-your-google-drive-free-storage\"><a class=\"heading-anchor\" href=\"#1-check-your-google-drive-free-storage\">1. Check Your Google Drive Free Storage</a></h2>\n<p>Every free Google account shares <strong>15GB</strong> across Gmail, Google Photos, and Google Drive. If your Drive is nearly full, WhatsApp backups will stall at 99%.</p>\n<ol>\n<li>Open the <strong>Google Drive</strong> app on your phone.</li>\n<li>Tap the menu icon and check <strong>Storage</strong>.</li>\n<li>Make sure you have at least <strong>2x more free space</strong> than your WhatsApp backup size.</li>\n</ol>\n<h2 id=\"2-turn-off-include-videos\"><a class=\"heading-anchor\" href=\"#2-turn-off-include-videos\">2. Turn Off \"Include Videos\"</a></h2>\n<p>In 90% of cases, backups freeze while trying to upload large video files.</p>\n<ol>\n<li>Open WhatsApp <strong>Settings > Chats > Chat backup</strong>.</li>\n<li>Toggle <strong>Include videos</strong> to <strong>OFF</strong>.</li>\n<li>Tap <strong>Back up</strong> again.</li>\n</ol>\n<div class=\"callout callout-tip\" role=\"note\"><p class=\"callout-title\">Pro Tip</p><p>Important videos are usually already saved in your phone's Gallery or Google Photos, so excluding them from WhatsApp backup keeps your chat backup small and fast.</p>\n</div>\n<h2 id=\"3-re-link-your-google-account\"><a class=\"heading-anchor\" href=\"#3-re-link-your-google-account\">3. Re-Link Your Google Account</a></h2>\n<p>An expired Google Play Services token can silently block uploads.</p>\n<ol>\n<li>In <strong>Chat backup</strong> settings, tap <strong>Google Account</strong>.</li>\n<li>Select a different account or re-select your primary Gmail account and grant permissions when prompted.</li>\n</ol>\n<h2 id=\"4-disable-battery-saver-and-background-restrictions\"><a class=\"heading-anchor\" href=\"#4-disable-battery-saver-and-background-restrictions\">4. Disable Battery Saver and Background Restrictions</a></h2>\n<p>When <strong>Battery Saver</strong> is active, Android pauses background uploads as soon as your screen turns off.</p>\n<ul>\n<li>Go to <strong>Settings > Apps > WhatsApp > Mobile data &#x26; Wi-Fi</strong> and enable <strong>Background data</strong>.</li>\n<li>Set <strong>Battery</strong> usage to <strong>Unrestricted</strong> until the backup completes.</li>\n</ul>\n<h2 id=\"5-update-whatsapp-and-google-play-services\"><a class=\"heading-anchor\" href=\"#5-update-whatsapp-and-google-play-services\">5. Update WhatsApp and Google Play Services</a></h2>\n<p>Open the Play Store or App Store and update <strong>WhatsApp</strong> to the latest version to fix known cloud backup bugs.</p>\n<div class=\"callout callout-note\" role=\"note\"><p class=\"callout-title\">Note</p><p>If you are moving to a new phone and cloud backup still fails, use WhatsApp's built-in <strong>Transfer chats</strong> feature (<strong>Settings > Chats > Transfer chats</strong>) to move your entire chat history over local Wi-Fi without Google Drive.</p>\n</div>",
+    "headings": [
+      {
+        "id": "1-check-your-google-drive-free-storage",
+        "text": "1. Check Your Google Drive Free Storage",
+        "level": 2
+      },
+      {
+        "id": "2-turn-off-include-videos",
+        "text": "2. Turn Off \"Include Videos\"",
+        "level": 2
+      },
+      {
+        "id": "3-re-link-your-google-account",
+        "text": "3. Re-Link Your Google Account",
+        "level": 2
+      },
+      {
+        "id": "4-disable-battery-saver-and-background-restrictions",
+        "text": "4. Disable Battery Saver and Background Restrictions",
+        "level": 2
+      },
+      {
+        "id": "5-update-whatsapp-and-google-play-services",
+        "text": "5. Update WhatsApp and Google Play Services",
+        "level": 2
+      }
+    ]
   },
   {
-    "fileName": "windows-laptop-slow-fix.mdx",
-    "raw": "---\ntitle: \"Windows 11 Laptop Running Slow? 6 Fast Fixes That Work\"\nslug: \"windows-laptop-slow-fix\"\ndescription: \"Is your Windows 10 or 11 laptop lagging and booting slowly? Speed up your PC in minutes using Startup manager, Disk Cleanup, and built-in repair commands.\"\ntags:\n  - windows-11\n  - laptop-slow\n  - pc-speed\n  - powershell\ndate: \"2026-11-15\"\nupdated: \"2026-11-28\"\nauthor: \"ByteFixer Team\"\nimage: \"/images/posts/windows-laptop-slow.svg\"\nimageAlt: \"Windows 11 laptop speed optimization and troubleshooting guide\"\nquickAnswer: \"Open Task Manager (Ctrl + Shift + Esc) and disable unnecessary Startup apps, delete Windows temporary files (%temp%), and set Power Mode to 'Balanced' or 'Best Performance'. If system files are corrupted, run 'sfc /scannow' in an elevated Command Prompt.\"\nfeatured: true\ndraft: false\nfaq:\n  - question: \"Does a full C: drive make Windows slow?\"\n    answer: \"Yes. Windows needs at least 15–20GB of free space on the C: drive for virtual memory (pagefile), temporary caches, and system updates.\"\n  - question: \"Do I need a third-party antivirus alongside Windows Defender?\"\n    answer: \"For most users, Microsoft Defender is more than enough. Many free third-party antivirus tools consume heavy CPU and RAM in the background, slowing down your laptop.\"\n  - question: \"What is the best upgrade for an older slow laptop?\"\n    answer: \"If your laptop still uses a mechanical HDD, upgrading to an NVMe or SATA SSD gives the biggest performance boost—cutting boot times from 2 minutes to under 15 seconds.\"\n---\n\nDoes your laptop take several minutes to boot or freeze when you open a few browser tabs? Before buying a new computer, try these **6 proven Windows fixes** to restore your PC's speed.\n\n## 1. Disable Heavy Startup Apps\n\nEvery time you turn on your laptop, apps like Teams, OneDrive, Steam, and Spotify launch automatically in the background.\n\n1. Press **`Ctrl + Shift + Esc`** to open **Task Manager**.\n2. Click the **Startup apps** tab on the left sidebar.\n3. Right-click any non-essential app marked **Enabled** and choose **Disable**.\n\n> [!TIP]\n> Keep your audio drivers, Windows Security, and touchpad drivers enabled—everything else can usually be disabled safely.\n\n## 2. Clean Temporary Files and System Junk\n\n1. Press **`Windows + R`**, type `%temp%`, and press Enter.\n2. Press **`Ctrl + A`** to select all files and **`Shift + Delete`** to remove them (skip any files currently in use).\n3. Next, open **Settings > System > Storage > Temporary files** and run **Windows Update Cleanup**.\n\n## 3. Repair Corrupted Windows System Files\n\nCorrupted system files after an update can cause 100% disk or CPU usage.\n\nSearch for `cmd` in the Start Menu, click **Run as administrator**, and run these commands:\n\n```powershell\n# Run System File Checker and DISM health restore\nsfc /scannow\nDISM /Online /Cleanup-Image /RestoreHealth\n```\n\nWait 5–10 minutes for the scan to finish, then restart your laptop.\n\n## 4. Optimize Power Mode and Visual Effects\n\n1. Open **Settings > System > Power & battery**.\n2. Set **Power mode** to **Best performance** when plugged in, or **Balanced** on battery.\n3. Search for `Adjust the appearance and performance of Windows` and select **Adjust for best performance** if your laptop has limited RAM.\n\n## 5. Enable Browser Memory Saver\n\nIn Chrome or Edge, turn on **Memory Saver** (`chrome://settings/performance`). It automatically frees RAM from inactive background tabs.\n\n> [!WARNING]\n> Avoid downloading random \"PC Speed Booster\" or \"Driver Updater\" software—they often bundle adware and slow down your system further.\n\n## 6. Install Pending Windows Updates and Check RAM/SSD\n\nCheck **Settings > Windows Update** for driver and performance patches. If your laptop only has 4GB of RAM, upgrading to 8GB or 16GB (along with an SSD) is the best long-term fix.\n"
+    "title": "Windows 11 Laptop Running Slow? 6 Fast Fixes That Work",
+    "slug": "windows-laptop-slow-fix",
+    "description": "Is your Windows 10 or 11 laptop lagging and booting slowly? Speed up your PC in minutes using Startup manager, Disk Cleanup, and built-in repair commands.",
+    "tags": [
+      "windows-11",
+      "laptop-slow",
+      "pc-speed",
+      "powershell"
+    ],
+    "date": "2026-11-15",
+    "updated": "2026-11-28",
+    "author": "ByteFixer Team",
+    "image": "/images/posts/windows-laptop-slow.svg",
+    "imageAlt": "Windows 11 laptop speed optimization and troubleshooting guide",
+    "quickAnswer": "Open Task Manager (Ctrl + Shift + Esc) and disable unnecessary Startup apps, delete Windows temporary files (%temp%), and set Power Mode to 'Balanced' or 'Best Performance'. If system files are corrupted, run 'sfc /scannow' in an elevated Command Prompt.",
+    "faq": [
+      {
+        "question": "Does a full C: drive make Windows slow?",
+        "answer": "Yes. Windows needs at least 15–20GB of free space on the C: drive for virtual memory (pagefile), temporary caches, and system updates."
+      },
+      {
+        "question": "Do I need a third-party antivirus alongside Windows Defender?",
+        "answer": "For most users, Microsoft Defender is more than enough. Many free third-party antivirus tools consume heavy CPU and RAM in the background, slowing down your laptop."
+      },
+      {
+        "question": "What is the best upgrade for an older slow laptop?",
+        "answer": "If your laptop still uses a mechanical HDD, upgrading to an NVMe or SATA SSD gives the biggest performance boost—cutting boot times from 2 minutes to under 15 seconds."
+      }
+    ],
+    "featured": true,
+    "draft": false,
+    "readingTime": "2 min read",
+    "contentHtml": "<p>Does your laptop take several minutes to boot or freeze when you open a few browser tabs? Before buying a new computer, try these <strong>6 proven Windows fixes</strong> to restore your PC's speed.</p>\n<h2 id=\"1-disable-heavy-startup-apps\"><a class=\"heading-anchor\" href=\"#1-disable-heavy-startup-apps\">1. Disable Heavy Startup Apps</a></h2>\n<p>Every time you turn on your laptop, apps like Teams, OneDrive, Steam, and Spotify launch automatically in the background.</p>\n<ol>\n<li>Press <strong><code>Ctrl + Shift + Esc</code></strong> to open <strong>Task Manager</strong>.</li>\n<li>Click the <strong>Startup apps</strong> tab on the left sidebar.</li>\n<li>Right-click any non-essential app marked <strong>Enabled</strong> and choose <strong>Disable</strong>.</li>\n</ol>\n<div class=\"callout callout-tip\" role=\"note\"><p class=\"callout-title\">Pro Tip</p><p>Keep your audio drivers, Windows Security, and touchpad drivers enabled—everything else can usually be disabled safely.</p>\n</div>\n<h2 id=\"2-clean-temporary-files-and-system-junk\"><a class=\"heading-anchor\" href=\"#2-clean-temporary-files-and-system-junk\">2. Clean Temporary Files and System Junk</a></h2>\n<ol>\n<li>Press <strong><code>Windows + R</code></strong>, type <code>%temp%</code>, and press Enter.</li>\n<li>Press <strong><code>Ctrl + A</code></strong> to select all files and <strong><code>Shift + Delete</code></strong> to remove them (skip any files currently in use).</li>\n<li>Next, open <strong>Settings > System > Storage > Temporary files</strong> and run <strong>Windows Update Cleanup</strong>.</li>\n</ol>\n<h2 id=\"3-repair-corrupted-windows-system-files\"><a class=\"heading-anchor\" href=\"#3-repair-corrupted-windows-system-files\">3. Repair Corrupted Windows System Files</a></h2>\n<p>Corrupted system files after an update can cause 100% disk or CPU usage.</p>\n<p>Search for <code>cmd</code> in the Start Menu, click <strong>Run as administrator</strong>, and run these commands:</p>\n<figure data-rehype-pretty-code-figure=\"\"><pre tabindex=\"0\" data-language=\"powershell\" data-theme=\"github-light\"><code data-language=\"powershell\" data-theme=\"github-light\" style=\"display: grid;\"><span data-line=\"\"><span style=\"color:#6A737D\"># Run System File Checker and DISM health restore</span></span>\n<span data-line=\"\"><span style=\"color:#24292E\">sfc </span><span style=\"color:#D73A49\">/</span><span style=\"color:#24292E\">scannow</span></span>\n<span data-line=\"\"><span style=\"color:#24292E\">DISM </span><span style=\"color:#D73A49\">/</span><span style=\"color:#24292E\">Online </span><span style=\"color:#D73A49\">/</span><span style=\"color:#24292E\">Cleanup</span><span style=\"color:#D73A49\">-</span><span style=\"color:#24292E\">Image </span><span style=\"color:#D73A49\">/</span><span style=\"color:#24292E\">RestoreHealth</span></span></code></pre></figure>\n<p>Wait 5–10 minutes for the scan to finish, then restart your laptop.</p>\n<h2 id=\"4-optimize-power-mode-and-visual-effects\"><a class=\"heading-anchor\" href=\"#4-optimize-power-mode-and-visual-effects\">4. Optimize Power Mode and Visual Effects</a></h2>\n<ol>\n<li>Open <strong>Settings > System > Power &#x26; battery</strong>.</li>\n<li>Set <strong>Power mode</strong> to <strong>Best performance</strong> when plugged in, or <strong>Balanced</strong> on battery.</li>\n<li>Search for <code>Adjust the appearance and performance of Windows</code> and select <strong>Adjust for best performance</strong> if your laptop has limited RAM.</li>\n</ol>\n<h2 id=\"5-enable-browser-memory-saver\"><a class=\"heading-anchor\" href=\"#5-enable-browser-memory-saver\">5. Enable Browser Memory Saver</a></h2>\n<p>In Chrome or Edge, turn on <strong>Memory Saver</strong> (<code>chrome://settings/performance</code>). It automatically frees RAM from inactive background tabs.</p>\n<div class=\"callout callout-warning\" role=\"note\"><p class=\"callout-title\">Warning</p><p>Avoid downloading random \"PC Speed Booster\" or \"Driver Updater\" software—they often bundle adware and slow down your system further.</p>\n</div>\n<h2 id=\"6-install-pending-windows-updates-and-check-ramssd\"><a class=\"heading-anchor\" href=\"#6-install-pending-windows-updates-and-check-ramssd\">6. Install Pending Windows Updates and Check RAM/SSD</a></h2>\n<p>Check <strong>Settings > Windows Update</strong> for driver and performance patches. If your laptop only has 4GB of RAM, upgrading to 8GB or 16GB (along with an SSD) is the best long-term fix.</p>",
+    "headings": [
+      {
+        "id": "1-disable-heavy-startup-apps",
+        "text": "1. Disable Heavy Startup Apps",
+        "level": 2
+      },
+      {
+        "id": "2-clean-temporary-files-and-system-junk",
+        "text": "2. Clean Temporary Files and System Junk",
+        "level": 2
+      },
+      {
+        "id": "3-repair-corrupted-windows-system-files",
+        "text": "3. Repair Corrupted Windows System Files",
+        "level": 2
+      },
+      {
+        "id": "4-optimize-power-mode-and-visual-effects",
+        "text": "4. Optimize Power Mode and Visual Effects",
+        "level": 2
+      },
+      {
+        "id": "5-enable-browser-memory-saver",
+        "text": "5. Enable Browser Memory Saver",
+        "level": 2
+      },
+      {
+        "id": "6-install-pending-windows-updates-and-check-ramssd",
+        "text": "6. Install Pending Windows Updates and Check RAM/SSD",
+        "level": 2
+      }
+    ]
   }
 ]

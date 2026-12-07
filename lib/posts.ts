@@ -55,31 +55,23 @@ export function slugifyTag(tag: string): string {
     .replace(/^-+|-+$/g, "");
 }
 
-interface RawPostEntry {
-  fileName: string;
-  raw: string;
-}
-
-function getRawPosts(): RawPostEntry[] {
+function getLocalPostFiles(): string[] {
   try {
-    if (fs.existsSync(POSTS_DIR)) {
+    if (process.env.NODE_ENV === "development" && fs.existsSync(POSTS_DIR)) {
       return fs
         .readdirSync(POSTS_DIR)
         .filter((file) => file.endsWith(".md") || file.endsWith(".mdx"))
-        .map((file) => ({
-          fileName: file,
-          raw: fs.readFileSync(path.join(POSTS_DIR, file), "utf-8"),
-        }));
+        .map((file) => path.join(POSTS_DIR, file));
     }
   } catch {
-    // Fallback to build-time bundled posts on edge/worker runtimes
+    // Use pre-compiled JSON on Workers/production
   }
-  return generatedPosts as RawPostEntry[];
+  return [];
 }
 
-function parsePostMeta(entry: RawPostEntry): PostMeta {
-  const { data, content } = matter(entry.raw);
-  const fileSlug = entry.fileName.replace(/\.(md|mdx)$/, "");
+function parsePostMetaFromRaw(raw: string, fileName: string): PostMeta {
+  const { data, content } = matter(raw);
+  const fileSlug = fileName.replace(/\.(md|mdx)$/, "");
   const stats = readingTime(content);
 
   return {
@@ -117,9 +109,7 @@ function postProcessHtml(html: string): {
     const level = Number(match[1]) as 2 | 3;
     const id = match[2];
     const text = match[3].replace(/<[^>]+>/g, "").trim();
-    if (text) {
-      headings.push({ id, text, level });
-    }
+    if (text) headings.push({ id, text, level });
   }
 
   const calloutMap: Record<string, { cls: string; label: string }> = {
@@ -164,8 +154,15 @@ export async function compileMarkdown(markdown: string): Promise<{
 }
 
 export function getAllPosts(): PostMeta[] {
-  return getRawPosts()
-    .map(parsePostMeta)
+  const localFiles = getLocalPostFiles();
+  if (localFiles.length > 0) {
+    return localFiles
+      .map((fp) => parsePostMetaFromRaw(fs.readFileSync(fp, "utf-8"), path.basename(fp)))
+      .filter((post) => !post.draft)
+      .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+  }
+
+  return (generatedPosts as Post[])
     .filter((post) => !post.draft)
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 }
@@ -175,19 +172,24 @@ export function getPostMetaBySlug(slug: string): PostMeta | null {
 }
 
 export async function getPostBySlug(slug: string): Promise<Post | null> {
-  for (const entry of getRawPosts()) {
-    const meta = parsePostMeta(entry);
-    if (meta.slug === slug && !meta.draft) {
-      const { content } = matter(entry.raw);
-      const { contentHtml, headings } = await compileMarkdown(content);
-      return {
-        ...meta,
-        contentHtml,
-        headings,
-      };
+  const localFiles = getLocalPostFiles();
+  if (localFiles.length > 0) {
+    for (const fp of localFiles) {
+      const raw = fs.readFileSync(fp, "utf-8");
+      const meta = parsePostMetaFromRaw(raw, path.basename(fp));
+      if (meta.slug === slug && !meta.draft) {
+        const { content } = matter(raw);
+        const { contentHtml, headings } = await compileMarkdown(content);
+        return { ...meta, contentHtml, headings };
+      }
     }
+    return null;
   }
-  return null;
+
+  const found = (generatedPosts as Post[]).find(
+    (post) => post.slug === slug && !post.draft
+  );
+  return found ?? null;
 }
 
 export function getPostsByTag(tagSlug: string): PostMeta[] {

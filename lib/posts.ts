@@ -161,7 +161,6 @@ export function getPostMetaBySlug(slug: string): PostMeta | null {
 }
 
 export async function getPostBySlug(slug: string): Promise<Post | null> {
-  "use cache";
   const filePaths = getPostFilePaths();
   for (const filePath of filePaths) {
     const meta = parsePostMeta(filePath);

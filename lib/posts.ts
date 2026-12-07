@@ -10,6 +10,7 @@ import rehypeSlug from "rehype-slug";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import rehypePrettyCode from "rehype-pretty-code";
 import rehypeStringify from "rehype-stringify";
+import generatedPosts from "@/lib/generated-posts.json";
 
 const POSTS_DIR = path.join(process.cwd(), "content", "posts");
 
@@ -54,18 +55,31 @@ export function slugifyTag(tag: string): string {
     .replace(/^-+|-+$/g, "");
 }
 
-function getPostFilePaths(): string[] {
-  if (!fs.existsSync(POSTS_DIR)) return [];
-  return fs
-    .readdirSync(POSTS_DIR)
-    .filter((file) => file.endsWith(".md") || file.endsWith(".mdx"))
-    .map((file) => path.join(POSTS_DIR, file));
+interface RawPostEntry {
+  fileName: string;
+  raw: string;
 }
 
-function parsePostMeta(filePath: string): PostMeta {
-  const raw = fs.readFileSync(filePath, "utf-8");
-  const { data, content } = matter(raw);
-  const fileSlug = path.basename(filePath).replace(/\.(md|mdx)$/, "");
+function getRawPosts(): RawPostEntry[] {
+  try {
+    if (fs.existsSync(POSTS_DIR)) {
+      return fs
+        .readdirSync(POSTS_DIR)
+        .filter((file) => file.endsWith(".md") || file.endsWith(".mdx"))
+        .map((file) => ({
+          fileName: file,
+          raw: fs.readFileSync(path.join(POSTS_DIR, file), "utf-8"),
+        }));
+    }
+  } catch {
+    // Fallback to build-time bundled posts on edge/worker runtimes
+  }
+  return generatedPosts as RawPostEntry[];
+}
+
+function parsePostMeta(entry: RawPostEntry): PostMeta {
+  const { data, content } = matter(entry.raw);
+  const fileSlug = entry.fileName.replace(/\.(md|mdx)$/, "");
   const stats = readingTime(content);
 
   return {
@@ -150,7 +164,7 @@ export async function compileMarkdown(markdown: string): Promise<{
 }
 
 export function getAllPosts(): PostMeta[] {
-  return getPostFilePaths()
+  return getRawPosts()
     .map(parsePostMeta)
     .filter((post) => !post.draft)
     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
@@ -161,12 +175,10 @@ export function getPostMetaBySlug(slug: string): PostMeta | null {
 }
 
 export async function getPostBySlug(slug: string): Promise<Post | null> {
-  const filePaths = getPostFilePaths();
-  for (const filePath of filePaths) {
-    const meta = parsePostMeta(filePath);
+  for (const entry of getRawPosts()) {
+    const meta = parsePostMeta(entry);
     if (meta.slug === slug && !meta.draft) {
-      const raw = fs.readFileSync(filePath, "utf-8");
-      const { content } = matter(raw);
+      const { content } = matter(entry.raw);
       const { contentHtml, headings } = await compileMarkdown(content);
       return {
         ...meta,

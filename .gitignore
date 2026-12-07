@@ -17,6 +17,8 @@
 /.next/
 /out/
 /public/pagefind/
+/.open-next/
+/.wrangler/
 
 # production
 /build

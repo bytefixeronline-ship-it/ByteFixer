@@ -246,8 +246,8 @@ export async function POST(request: Request) {
       }
     } else if (!savedToSupabase) {
       const missing: string[] = [];
-      if (!process.env.NEXT_PUBLIC_SUPABASE_URL) missing.push("NEXT_PUBLIC_SUPABASE_URL");
-      if (!process.env.SUPABASE_SERVICE_ROLE_KEY) missing.push("SUPABASE_SERVICE_ROLE_KEY");
+      if (!process.env["NEXT_PUBLIC_SUPABASE_URL"]) missing.push("NEXT_PUBLIC_SUPABASE_URL");
+      if (!process.env["SUPABASE_SERVICE_ROLE_KEY"]) missing.push("SUPABASE_SERVICE_ROLE_KEY");
       return NextResponse.json(
         {
           error: `Supabase is not configured for live publishing. Missing: ${missing.join(", ") || "unknown"}. Add them in Cloudflare Worker Settings > Variables and Secrets.`,

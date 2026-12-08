@@ -1,9 +1,10 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Menu, Search, Wrench, X } from "lucide-react";
+import { Menu, Search, X } from "lucide-react";
 import { NAV_LINKS, SITE_CONFIG } from "@/lib/site-config";
 
 export function Header() {
@@ -50,12 +51,17 @@ export function Header() {
         {/* Brand Logo */}
         <Link
           href="/"
-          className="flex items-center gap-2 font-heading text-xl font-extrabold tracking-tight text-foreground"
+          className="flex items-center"
+          aria-label={SITE_CONFIG.name}
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-[8px] bg-primary text-white">
-            <Wrench className="h-4 w-4" aria-hidden="true" />
-          </span>
-          <span>{SITE_CONFIG.name}</span>
+          <Image
+            src="/images/logo.png"
+            alt={SITE_CONFIG.name}
+            width={150}
+            height={36}
+            priority
+            className="h-8 w-auto sm:h-9"
+          />
         </Link>
 
         {/* Desktop Navigation */}

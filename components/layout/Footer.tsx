@@ -1,5 +1,5 @@
+import Image from "next/image";
 import Link from "next/link";
-import { Wrench } from "lucide-react";
 import { FOOTER_LEGAL_LINKS, SITE_CONFIG } from "@/lib/site-config";
 import { getAllTags } from "@/lib/posts";
 
@@ -15,12 +15,16 @@ export async function Footer() {
           <div>
             <Link
               href="/"
-              className="inline-flex items-center gap-2 font-heading text-lg font-extrabold text-foreground"
+              className="inline-flex items-center"
+              aria-label={SITE_CONFIG.name}
             >
-              <span className="flex h-7 w-7 items-center justify-center rounded-[8px] bg-primary text-white">
-                <Wrench className="h-3.5 w-3.5" aria-hidden="true" />
-              </span>
-              <span>{SITE_CONFIG.name}</span>
+              <Image
+                src="/images/logo.png"
+                alt={SITE_CONFIG.name}
+                width={142}
+                height={34}
+                className="h-8 w-auto"
+              />
             </Link>
             <p className="mt-3 text-sm leading-relaxed text-muted">
               {SITE_CONFIG.description}

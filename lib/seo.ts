@@ -27,7 +27,7 @@ export function buildPageMetadata({
   type?: "website" | "article";
 }): Metadata {
   const url = absoluteUrl(path);
-  const ogImage = image ? absoluteUrl(image) : absoluteUrl("/images/posts/phone-storage-full.svg");
+  const ogImage = image ? absoluteUrl(image) : absoluteUrl("/images/og-default.png");
 
   return {
     title,
@@ -49,8 +49,8 @@ export function buildPageMetadata({
       images: [
         {
           url: ogImage,
-          width: 800,
-          height: 450,
+          width: image ? 800 : 1024,
+          height: image ? 450 : 537,
           alt: title,
         },
       ],
@@ -70,6 +70,7 @@ export function generateOrganizationJsonLd() {
     "@type": "Organization",
     name: SITE_CONFIG.name,
     url: SITE_CONFIG.url,
+    logo: absoluteUrl("/images/logo.png"),
     description: SITE_CONFIG.description,
   };
 }

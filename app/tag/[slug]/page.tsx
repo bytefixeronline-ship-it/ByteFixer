@@ -8,6 +8,8 @@ import { LatestArticlesGrid } from "@/components/blog/LatestArticlesGrid";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildPageMetadata, generateBreadcrumbJsonLd } from "@/lib/seo";
 
+export const dynamic = "force-dynamic";
+
 export async function generateMetadata({
   params,
 }: {
@@ -16,13 +18,14 @@ export async function generateMetadata({
   const { slug } = await params;
   return buildPageMetadata({
     title: `#${slug} Tech Guides & Fixes`,
-    description: `Browse all Hinglish tech troubleshooting guides tagged with #${slug} on ByteFixer.`,
+    description: `Browse all tech troubleshooting guides tagged with #${slug} on ByteFixer.`,
     path: `/tag/${slug}`,
   });
 }
 
-export function generateStaticParams() {
-  return getAllTags().map((tag) => ({ slug: tag.slug }));
+export async function generateStaticParams() {
+  const tags = await getAllTags();
+  return tags.map((tag) => ({ slug: tag.slug }));
 }
 
 export default function TagPage({
@@ -49,7 +52,7 @@ async function TagContent({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const posts = getPostsByTag(slug);
+  const posts = await getPostsByTag(slug);
 
   if (posts.length === 0) {
     notFound();

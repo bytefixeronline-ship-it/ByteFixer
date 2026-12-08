@@ -31,13 +31,15 @@ import {
   generateFaqJsonLd,
 } from "@/lib/seo";
 
+export const dynamic = "force-dynamic";
+
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const post = getPostMetaBySlug(slug);
+  const post = await getPostMetaBySlug(slug);
   if (!post) {
     return { title: "Article Not Found" };
   }
@@ -62,7 +64,8 @@ export async function generateMetadata({
 }
 
 export async function generateStaticParams() {
-  return getAllPosts().map((post) => ({ slug: post.slug }));
+  const posts = await getAllPosts();
+  return posts.map((post) => ({ slug: post.slug }));
 }
 
 export default function BlogPostPage({
@@ -95,8 +98,8 @@ async function BlogPostContent({
     notFound();
   }
 
-  const { prev, next } = getAdjacentPosts(post.slug);
-  const relatedPosts = getRelatedPosts(post, 3);
+  const { prev, next } = await getAdjacentPosts(post.slug);
+  const relatedPosts = await getRelatedPosts(post, 3);
   const postUrl = absoluteUrl(`/blog/${post.slug}`);
   const breadcrumbJsonLd = generateBreadcrumbJsonLd([
     { name: "Home", url: "/" },

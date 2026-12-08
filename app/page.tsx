@@ -9,14 +9,16 @@ import { NewsletterForm } from "@/components/forms/NewsletterForm";
 import { TopicRequestForm } from "@/components/forms/TopicRequestForm";
 import { buildPageMetadata } from "@/lib/seo";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = buildPageMetadata({
   title: `${SITE_CONFIG.name} — ${SITE_CONFIG.tagline}`,
   description: SITE_CONFIG.description,
   path: "/",
 });
 
-export default function HomePage() {
-  const allPosts = getAllPosts();
+export default async function HomePage() {
+  const allPosts = await getAllPosts();
   const popularPosts = allPosts.filter((p) => p.featured).slice(0, 6);
   const displayPopular =
     popularPosts.length > 0 ? popularPosts : allPosts.slice(0, 6);

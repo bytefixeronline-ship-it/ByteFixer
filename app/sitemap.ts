@@ -2,10 +2,12 @@ import type { MetadataRoute } from "next";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { getAllPosts, getAllTags } from "@/lib/posts";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const dynamic = "force-dynamic";
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = SITE_CONFIG.url.replace(/\/+$/, "");
-  const posts = getAllPosts();
-  const tags = getAllTags();
+  const posts = await getAllPosts();
+  const tags = await getAllTags();
 
   const staticRoutes = [
     "",

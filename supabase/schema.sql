@@ -6,7 +6,7 @@ create table if not exists public.comments (
   id uuid primary key default gen_random_uuid(),
   post_slug text not null,
   name text not null,
-  email text,
+  email text, 
   content text not null,
   parent_id uuid references public.comments(id) on delete cascade,
   approved boolean not null default false,
@@ -66,4 +66,38 @@ create table if not exists public.topic_requests (
 );
 
 alter table public.topic_requests enable row level security;
+
+-- 5. Blog posts (allows publishing/editing directly from live /admin)
+create table if not exists public.posts (
+  slug text primary key,
+  title text not null,
+  description text not null,
+  tags text[] not null default '{}',
+  date text not null,
+  updated text not null,
+  author text not null default 'ByteFixer Team',
+  image text not null default '/images/posts/phone-storage-full.svg',
+  image_alt text not null default '',
+  quick_answer text not null default '',
+  faq jsonb not null default '[]'::jsonb,
+  featured boolean not null default false,
+  draft boolean not null default false,
+  content text not null,
+  content_html text not null default '',
+  headings jsonb not null default '[]'::jsonb,
+  reading_time text not null default '2 min read',
+  created_at timestamptz not null default now()
+);
+
+create index if not exists idx_posts_draft_date
+  on public.posts (draft, date desc);
+
+alter table public.posts enable row level security;
+
+drop policy if exists "Public can read published posts" on public.posts;
+create policy "Public can read published posts"
+  on public.posts
+  for select
+  to anon, authenticated
+  using (draft = false);
 

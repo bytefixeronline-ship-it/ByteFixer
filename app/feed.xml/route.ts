@@ -10,9 +10,11 @@ function escapeXml(str: string): string {
     .replace(/'/g, "&apos;");
 }
 
+export const dynamic = "force-dynamic";
+
 export async function GET() {
   const baseUrl = SITE_CONFIG.url.replace(/\/+$/, "");
-  const posts = getAllPosts();
+  const posts = await getAllPosts();
 
   const itemsXml = posts
     .map((post) => {

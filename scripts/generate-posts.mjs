@@ -98,6 +98,7 @@ async function main() {
       featured: Boolean(data.featured),
       draft: Boolean(data.draft),
       readingTime: stats.text,
+      content: content.trim(),
       contentHtml: processedHtml,
       headings,
     });

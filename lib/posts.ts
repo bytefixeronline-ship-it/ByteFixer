@@ -8,9 +8,9 @@ import remarkGfm from "remark-gfm";
 import remarkRehype from "remark-rehype";
 import rehypeSlug from "rehype-slug";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
-import rehypePrettyCode from "rehype-pretty-code";
 import rehypeStringify from "rehype-stringify";
 import generatedPosts from "@/lib/generated-posts.json";
+import { getSupabasePublic } from "@/lib/supabase";
 
 const POSTS_DIR = path.join(process.cwd(), "content", "posts");
 
@@ -129,6 +129,9 @@ function postProcessHtml(html: string): {
   return { processedHtml, headings };
 }
 
+/**
+ * Pure-JS Markdown compiler (safe on Cloudflare Workers without WASM).
+ */
 export async function compileMarkdown(markdown: string): Promise<{
   contentHtml: string;
   headings: HeadingItem[];
@@ -142,10 +145,6 @@ export async function compileMarkdown(markdown: string): Promise<{
       behavior: "wrap",
       properties: { className: ["heading-anchor"] },
     })
-    .use(rehypePrettyCode, {
-      theme: "github-light",
-      keepBackground: false,
-    })
     .use(rehypeStringify)
     .process(markdown);
 
@@ -153,25 +152,120 @@ export async function compileMarkdown(markdown: string): Promise<{
   return { contentHtml: processedHtml, headings };
 }
 
-export function getAllPosts(): PostMeta[] {
-  const localFiles = getLocalPostFiles();
-  if (localFiles.length > 0) {
-    return localFiles
-      .map((fp) => parsePostMetaFromRaw(fs.readFileSync(fp, "utf-8"), path.basename(fp)))
-      .filter((post) => !post.draft)
-      .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
-  }
-
-  return (generatedPosts as Post[])
-    .filter((post) => !post.draft)
-    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+interface SupabasePostRow {
+  slug: string;
+  title: string;
+  description: string;
+  tags: string[] | null;
+  date: string;
+  updated: string;
+  author: string;
+  image: string;
+  image_alt: string;
+  quick_answer: string;
+  faq: FaqItem[] | null;
+  featured: boolean;
+  draft: boolean;
+  content_html: string;
+  headings: HeadingItem[] | null;
+  reading_time: string;
 }
 
-export function getPostMetaBySlug(slug: string): PostMeta | null {
-  return getAllPosts().find((post) => post.slug === slug) ?? null;
+function mapSupabaseRowToPost(row: SupabasePostRow): Post {
+  return {
+    slug: row.slug,
+    title: row.title,
+    description: row.description,
+    tags: Array.isArray(row.tags) ? row.tags : [],
+    date: row.date,
+    updated: row.updated,
+    author: row.author || "ByteFixer Team",
+    image: row.image || "/images/posts/phone-storage-full.svg",
+    imageAlt: row.image_alt || row.title,
+    quickAnswer: row.quick_answer || "",
+    faq: Array.isArray(row.faq) ? row.faq : [],
+    featured: Boolean(row.featured),
+    draft: Boolean(row.draft),
+    readingTime: row.reading_time || "2 min read",
+    contentHtml: row.content_html || "",
+    headings: Array.isArray(row.headings) ? row.headings : [],
+  };
+}
+
+async function fetchSupabasePosts(): Promise<Post[]> {
+  try {
+    const supabase = getSupabasePublic();
+    if (!supabase) return [];
+
+    const { data, error } = await supabase
+      .from("posts")
+      .select(
+        "slug, title, description, tags, date, updated, author, image, image_alt, quick_answer, faq, featured, draft, content_html, headings, reading_time"
+      )
+      .eq("draft", false)
+      .order("date", { ascending: false });
+
+    if (error || !data) return [];
+    return (data as SupabasePostRow[]).map(mapSupabaseRowToPost);
+  } catch {
+    return [];
+  }
+}
+
+export async function getAllPosts(): Promise<PostMeta[]> {
+  const dbPosts = await fetchSupabasePosts();
+  const bySlug = new Map<string, PostMeta>();
+
+  const localFiles = getLocalPostFiles();
+  if (localFiles.length > 0) {
+    for (const fp of localFiles) {
+      const meta = parsePostMetaFromRaw(
+        fs.readFileSync(fp, "utf-8"),
+        path.basename(fp)
+      );
+      if (!meta.draft) bySlug.set(meta.slug, meta);
+    }
+  } else {
+    for (const post of generatedPosts as Post[]) {
+      if (!post.draft) bySlug.set(post.slug, post);
+    }
+  }
+
+  for (const dbPost of dbPosts) {
+    bySlug.set(dbPost.slug, dbPost);
+  }
+
+  return Array.from(bySlug.values()).sort(
+    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
+  );
+}
+
+export async function getPostMetaBySlug(slug: string): Promise<PostMeta | null> {
+  const all = await getAllPosts();
+  return all.find((post) => post.slug === slug) ?? null;
 }
 
 export async function getPostBySlug(slug: string): Promise<Post | null> {
+  try {
+    const supabase = getSupabasePublic();
+    if (supabase) {
+      const { data } = await supabase
+        .from("posts")
+        .select(
+          "slug, title, description, tags, date, updated, author, image, image_alt, quick_answer, faq, featured, draft, content_html, headings, reading_time"
+        )
+        .eq("slug", slug)
+        .eq("draft", false)
+        .maybeSingle();
+
+      if (data) {
+        return mapSupabaseRowToPost(data as SupabasePostRow);
+      }
+    }
+  } catch {
+    // Fallback to static/local MDX posts
+  }
+
   const localFiles = getLocalPostFiles();
   if (localFiles.length > 0) {
     for (const fp of localFiles) {
@@ -192,15 +286,19 @@ export async function getPostBySlug(slug: string): Promise<Post | null> {
   return found ?? null;
 }
 
-export function getPostsByTag(tagSlug: string): PostMeta[] {
-  return getAllPosts().filter((post) =>
+export async function getPostsByTag(tagSlug: string): Promise<PostMeta[]> {
+  const all = await getAllPosts();
+  return all.filter((post) =>
     post.tags.some((tag) => slugifyTag(tag) === tagSlug)
   );
 }
 
-export function getAllTags(): { name: string; slug: string; count: number }[] {
+export async function getAllTags(): Promise<
+  { name: string; slug: string; count: number }[]
+> {
   const map = new Map<string, { name: string; slug: string; count: number }>();
-  for (const post of getAllPosts()) {
+  const all = await getAllPosts();
+  for (const post of all) {
     for (const tag of post.tags) {
       const slug = slugifyTag(tag);
       const existing = map.get(slug);
@@ -214,11 +312,11 @@ export function getAllTags(): { name: string; slug: string; count: number }[] {
   return Array.from(map.values()).sort((a, b) => b.count - a.count);
 }
 
-export function getAdjacentPosts(slug: string): {
+export async function getAdjacentPosts(slug: string): Promise<{
   prev: PostMeta | null;
   next: PostMeta | null;
-} {
-  const posts = getAllPosts();
+}> {
+  const posts = await getAllPosts();
   const idx = posts.findIndex((p) => p.slug === slug);
   if (idx === -1) return { prev: null, next: null };
   return {
@@ -227,8 +325,11 @@ export function getAdjacentPosts(slug: string): {
   };
 }
 
-export function getRelatedPosts(post: PostMeta, limit = 3): PostMeta[] {
-  const all = getAllPosts().filter((p) => p.slug !== post.slug);
+export async function getRelatedPosts(
+  post: PostMeta,
+  limit = 3
+): Promise<PostMeta[]> {
+  const all = (await getAllPosts()).filter((p) => p.slug !== post.slug);
   const scored = all.map((candidate) => {
     const sharedTags = candidate.tags.filter((t) => post.tags.includes(t));
     return { post: candidate, score: sharedTags.length };

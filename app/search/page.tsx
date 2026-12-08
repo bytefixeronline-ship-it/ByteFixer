@@ -4,6 +4,8 @@ import { getAllPosts } from "@/lib/posts";
 import { buildPageMetadata } from "@/lib/seo";
 import { SearchClient } from "@/components/search/SearchClient";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = buildPageMetadata({
   title: "Search Tech Fixes & Guides",
   description:
@@ -11,8 +13,8 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/search",
 });
 
-export default function SearchPage() {
-  const allPosts = getAllPosts();
+export default async function SearchPage() {
+  const allPosts = await getAllPosts();
 
   return (
     <div className="mx-auto max-w-[900px] px-4 py-8 sm:px-6 sm:py-12">

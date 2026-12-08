@@ -6,8 +6,10 @@ export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = SITE_CONFIG.url.replace(/\/+$/, "");
-  const posts = await getAllPosts();
-  const tags = await getAllTags();
+  const [posts, tags] = await Promise.all([getAllPosts(), getAllTags()]);
+  const latestPostDate = posts[0]
+    ? new Date(posts[0].updated || posts[0].date)
+    : new Date();
 
   const staticRoutes = [
     "",
@@ -19,14 +21,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/terms",
   ].map((route) => ({
     url: `${baseUrl}${route}`,
-    lastModified: new Date("2026-11-28"),
+    lastModified: latestPostDate,
     changeFrequency: "weekly" as const,
     priority: route === "" ? 1.0 : 0.7,
   }));
 
   const tagRoutes = tags.map((tag) => ({
     url: `${baseUrl}/tag/${tag.slug}`,
-    lastModified: new Date("2026-11-28"),
+    lastModified: latestPostDate,
     changeFrequency: "weekly" as const,
     priority: 0.6,
   }));

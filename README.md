@@ -59,7 +59,7 @@ Create a new `.mdx` or `.md` file inside `/content/posts/`, for example `/conten
 title: "Laptop Wi-Fi Connected But No Internet? 5 Easy Fixes"
 slug: "laptop-wifi-no-internet-fix"
 description: "150-160 character SEO meta description explaining the problem and solution."
-category: "Windows Fixes" # Android Tips | iPhone Tips | Windows Fixes | WhatsApp & Social Apps | AI Tools | Excel & Office
+# Use 2-4 consistent lowercase tags per post (e.g. whatsapp, android, windows-11). Use one spelling per tag.
 tags:
   - windows-11
   - wifi
@@ -73,7 +73,7 @@ featured: false
 draft: false
 faq:
   - question: "Common question?"
-    answer: "Clear Hinglish answer."
+    answer: "Clear answer."
 ---
 ```
 

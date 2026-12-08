@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Edit3, ExternalLink, FilePlus2, ImagePlus, Plus, Trash2 } from "lucide-react";
+import { slugifyTag } from "@/lib/tags";
 
 interface FaqItem {
   question: string;
@@ -183,10 +184,15 @@ export function BlogEditor() {
     e.preventDefault();
     setStatus({ type: "saving" });
 
-    const tagsArray = tagsInput
-      .split(",")
-      .map((t) => t.trim().toLowerCase())
-      .filter(Boolean);
+    const tagsArray = Array.from(
+      new Set(
+        tagsInput
+          .split(",")
+          .map((t) => slugifyTag(t))
+          .filter(Boolean)
+      )
+    );
+    setTagsInput(tagsArray.join(", "));
 
     try {
       const res = await fetch("/api/admin/posts", {
@@ -373,6 +379,9 @@ export function BlogEditor() {
           placeholder="android, storage-full, whatsapp"
           className="mt-1.5 min-h-[44px] w-full rounded-[8px] border border-border bg-background px-3.5 text-sm"
         />
+        <p className="mt-1 text-xs text-muted">
+          Use lowercase tags, e.g. whatsapp, android
+        </p>
       </div>
 
       <div>

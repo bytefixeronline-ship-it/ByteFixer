@@ -11,6 +11,9 @@ import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import rehypeStringify from "rehype-stringify";
 import generatedPosts from "@/lib/generated-posts.json";
 import { getSupabasePublic } from "@/lib/supabase";
+import { slugifyTag } from "@/lib/tags";
+
+export { slugifyTag };
 
 const POSTS_DIR = path.join(process.cwd(), "content", "posts");
 
@@ -47,12 +50,10 @@ export interface Post extends PostMeta {
   headings: HeadingItem[];
 }
 
-export function slugifyTag(tag: string): string {
-  return tag
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
+function normalizeTags(tags: unknown): string[] {
+  if (!Array.isArray(tags)) return [];
+  const normalized = tags.map((t) => slugifyTag(String(t))).filter(Boolean);
+  return Array.from(new Set(normalized));
 }
 
 function getLocalPostFiles(): string[] {
@@ -78,7 +79,7 @@ function parsePostMetaFromRaw(raw: string, fileName: string): PostMeta {
     title: String(data.title || fileSlug),
     slug: String(data.slug || fileSlug),
     description: String(data.description || ""),
-    tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
+    tags: normalizeTags(data.tags),
     date: String(data.date || "2026-11-01"),
     updated: String(data.updated || data.date || "2026-11-01"),
     author: String(data.author || "ByteFixer Team"),
@@ -176,7 +177,7 @@ function mapSupabaseRowToPost(row: SupabasePostRow): Post {
     slug: row.slug,
     title: row.title,
     description: row.description,
-    tags: Array.isArray(row.tags) ? row.tags : [],
+    tags: normalizeTags(row.tags),
     date: row.date,
     updated: row.updated,
     author: row.author || "ByteFixer Team",
@@ -227,7 +228,9 @@ export async function getAllPosts(): Promise<PostMeta[]> {
     }
   } else {
     for (const post of generatedPosts as Post[]) {
-      if (!post.draft) bySlug.set(post.slug, post);
+      if (!post.draft) {
+        bySlug.set(post.slug, { ...post, tags: normalizeTags(post.tags) });
+      }
     }
   }
 
@@ -283,7 +286,7 @@ export async function getPostBySlug(slug: string): Promise<Post | null> {
   const found = (generatedPosts as Post[]).find(
     (post) => post.slug === slug && !post.draft
   );
-  return found ?? null;
+  return found ? { ...found, tags: normalizeTags(found.tags) } : null;
 }
 
 export async function getPostsByTag(tagSlug: string): Promise<PostMeta[]> {

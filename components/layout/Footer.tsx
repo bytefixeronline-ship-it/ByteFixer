@@ -1,14 +1,16 @@
 import Link from "next/link";
 import { Wrench } from "lucide-react";
 import { FOOTER_LEGAL_LINKS, SITE_CONFIG } from "@/lib/site-config";
+import { getAllTags } from "@/lib/posts";
 
-export function Footer() {
+export async function Footer() {
   const currentYear = 2026;
+  const topTags = (await getAllTags()).slice(0, 4);
 
   return (
     <footer className="border-t border-border bg-surface">
       <div className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6">
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {/* Brand & About */}
           <div>
             <Link
@@ -23,6 +25,25 @@ export function Footer() {
             <p className="mt-3 text-sm leading-relaxed text-muted">
               {SITE_CONFIG.description}
             </p>
+          </div>
+
+          {/* Popular Topics */}
+          <div>
+            <h2 className="font-heading text-sm font-bold uppercase tracking-wider text-foreground">
+              Popular Topics
+            </h2>
+            <ul className="mt-3 space-y-2">
+              {topTags.map((tag) => (
+                <li key={tag.slug}>
+                  <Link
+                    href={`/tag/${tag.slug}`}
+                    className="inline-flex min-h-[32px] items-center text-sm text-muted hover:text-primary transition-colors"
+                  >
+                    #{tag.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
 
           {/* Important Pages */}

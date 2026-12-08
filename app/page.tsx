@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { Search } from "lucide-react";
+import Link from "next/link";
+import { Hash, Search } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/site-config";
-import { getAllPosts } from "@/lib/posts";
+import { getAllPosts, getAllTags } from "@/lib/posts";
 import { PostCard } from "@/components/blog/PostCard";
 import { LatestArticlesGrid } from "@/components/blog/LatestArticlesGrid";
 import { AdSlot } from "@/components/blog/AdSlot";
@@ -18,7 +19,8 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default async function HomePage() {
-  const allPosts = await getAllPosts();
+  const [allPosts, allTags] = await Promise.all([getAllPosts(), getAllTags()]);
+  const topTags = allTags.slice(0, 8);
   const popularPosts = allPosts.filter((p) => p.featured).slice(0, 6);
   const displayPopular =
     popularPosts.length > 0 ? popularPosts : allPosts.slice(0, 6);
@@ -70,7 +72,42 @@ export default async function HomePage() {
 
       <AdSlot label="Advertisement" variant="banner" />
 
-      {/* 2. Popular Fixes Section */}
+      {/* 2. Popular Topics (Top 8 Tags) */}
+      {topTags.length > 0 && (
+        <section aria-labelledby="topics-heading" className="mt-10">
+          <div>
+            <h2
+              id="topics-heading"
+              className="font-heading text-2xl font-bold text-foreground sm:text-[28px]"
+            >
+              Popular Topics
+            </h2>
+            <p className="mt-1 text-sm text-muted">
+              Browse troubleshooting guides by topic.
+            </p>
+          </div>
+
+          <div className="mt-5 grid gap-3 grid-cols-2 sm:grid-cols-4">
+            {topTags.map((tag) => (
+              <Link
+                key={tag.slug}
+                href={`/tag/${tag.slug}`}
+                className="card-lift flex items-center justify-between gap-2 rounded-[12px] border border-border bg-background px-4 py-3.5 shadow-xs hover:border-primary/40 hover:shadow-md"
+              >
+                <span className="inline-flex min-w-0 items-center gap-1.5 font-heading text-sm font-bold text-foreground sm:text-base">
+                  <Hash className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                  <span className="truncate">{tag.name}</span>
+                </span>
+                <span className="shrink-0 rounded-full bg-surface px-2.5 py-0.5 text-xs font-medium text-muted border border-border">
+                  {tag.count} {tag.count === 1 ? "guide" : "guides"}
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* 3. Popular Fixes Section */}
       <section aria-labelledby="popular-heading" className="mt-10">
         <div>
           <h2

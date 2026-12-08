@@ -17,6 +17,11 @@
       "service": "bytefixer"
     }
   ],
+  "vars": {
+    "NEXT_PUBLIC_SITE_URL": "https://bytefixer.online",
+    "NEXT_PUBLIC_SUPABASE_URL": "https://qbsmujlxwojvbkncygdh.supabase.co",
+    "NEXT_PUBLIC_SUPABASE_ANON_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFic211amx4d29qdmJrbmN5Z2RoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4NzE2NTgsImV4cCI6MjExMTQ0NzY1OH0.2_kjTCG0T8zSxqOgVWUo-7SfAZ13wtMX2HQHGPMmvTQ"
+  },
   "observability": {
     "enabled": true
   }

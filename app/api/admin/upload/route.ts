@@ -8,6 +8,7 @@ const UPLOAD_DIR = path.join(process.cwd(), "public", "images", "posts");
 const MAX_SIZE_BYTES = 5 * 1024 * 1024; // 5 MB
 const BUCKET_NAME = "post-images";
 const CLOUDINARY_FOLDER = "bytefixer/posts";
+const CLOUDINARY_INCOMING_TRANSFORMATION = "c_limit,w_1600,q_auto:good,f_webp";
 
 interface CloudinaryConfig {
   cloudName: string;
@@ -50,9 +51,8 @@ async function sha1Hex(input: string): Promise<string> {
     .join("");
 }
 
-function withAutoFormat(secureUrl: string, ext: string): string {
-  if (ext === "svg") return secureUrl;
-  return secureUrl.replace("/upload/", "/upload/f_auto,q_auto/");
+function withAutoFormat(secureUrl: string): string {
+  return secureUrl.replace("/upload/", "/upload/f_auto,q_auto,w_1200/");
 }
 
 const ALLOWED_TYPES: Record<string, string> = {
@@ -60,7 +60,6 @@ const ALLOWED_TYPES: Record<string, string> = {
   "image/png": "png",
   "image/webp": "webp",
   "image/gif": "gif",
-  "image/svg+xml": "svg",
 };
 
 export async function POST(request: Request) {
@@ -82,7 +81,7 @@ export async function POST(request: Request) {
     const ext = ALLOWED_TYPES[file.type];
     if (!ext) {
       return NextResponse.json(
-        { error: "Only JPG, PNG, WebP, GIF, and SVG images are allowed." },
+        { error: "Only JPG, PNG, WebP, and GIF images are allowed." },
         { status: 400 }
       );
     }
@@ -110,7 +109,7 @@ export async function POST(request: Request) {
     const cloudinary = getCloudinaryConfig();
     if (cloudinary) {
       const timestamp = Math.floor(Date.now() / 1000).toString();
-      const signaturePayload = `folder=${CLOUDINARY_FOLDER}&public_id=${publicId}&timestamp=${timestamp}${cloudinary.apiSecret}`;
+      const signaturePayload = `folder=${CLOUDINARY_FOLDER}&public_id=${publicId}&timestamp=${timestamp}&transformation=${CLOUDINARY_INCOMING_TRANSFORMATION}${cloudinary.apiSecret}`;
       const signature = await sha1Hex(signaturePayload);
 
       const uploadBody = new FormData();
@@ -123,6 +122,7 @@ export async function POST(request: Request) {
       uploadBody.append("timestamp", timestamp);
       uploadBody.append("folder", CLOUDINARY_FOLDER);
       uploadBody.append("public_id", publicId);
+      uploadBody.append("transformation", CLOUDINARY_INCOMING_TRANSFORMATION);
       uploadBody.append("signature", signature);
 
       const cloudRes = await fetch(
@@ -151,7 +151,7 @@ export async function POST(request: Request) {
 
       return NextResponse.json({
         success: true,
-        url: withAutoFormat(cloudData.secure_url, ext),
+        url: withAutoFormat(cloudData.secure_url),
       });
     }
 

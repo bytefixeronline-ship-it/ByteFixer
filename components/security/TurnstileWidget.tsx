@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 declare global {
   interface Window {
@@ -25,9 +25,27 @@ interface TurnstileWidgetProps {
 }
 
 export function TurnstileWidget({ onVerify }: TurnstileWidgetProps) {
-  const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+  const [siteKey, setSiteKey] = useState<string>(
+    process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || ""
+  );
   const containerRef = useRef<HTMLDivElement>(null);
   const widgetIdRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (siteKey) return;
+    let active = true;
+    fetch("/api/config")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { turnstileSiteKey?: string } | null) => {
+        if (active && data?.turnstileSiteKey) {
+          setSiteKey(data.turnstileSiteKey);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [siteKey]);
 
   useEffect(() => {
     if (!siteKey || !containerRef.current) return;
@@ -75,4 +93,3 @@ export function TurnstileWidget({ onVerify }: TurnstileWidgetProps) {
 
   return <div ref={containerRef} className="my-2 min-h-[65px]" />;
 }
-

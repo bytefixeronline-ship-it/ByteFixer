@@ -1,8 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { MessageSquare, Reply, ShieldCheck } from "lucide-react";
+import {
+  AlertCircle,
+  CheckCircle2,
+  MessageSquare,
+  Reply,
+  ShieldCheck,
+} from "lucide-react";
 import { TurnstileWidget } from "@/components/security/TurnstileWidget";
+import { Button } from "@/components/ui/Button";
 
 export interface PublicComment {
   id: string;
@@ -17,6 +24,20 @@ export interface PublicComment {
 interface CommentsSectionProps {
   postSlug: string;
   initialComments: PublicComment[];
+}
+
+function formatRelativeDate(isoDate: string): string {
+  const date = new Date(isoDate);
+  if (Number.isNaN(date.getTime())) return isoDate.slice(0, 10);
+  const diffDays = Math.floor((Date.now() - date.getTime()) / (1000 * 60 * 60 * 24));
+  if (diffDays <= 0) return "Today";
+  if (diffDays === 1) return "Yesterday";
+  if (diffDays < 30) return `${diffDays}d ago`;
+  return date.toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
 }
 
 export function CommentsSection({
@@ -86,7 +107,7 @@ export function CommentsSection({
       setReplyTo(null);
       setStatus({
         type: "success",
-        message: data.message || "Your comment will appear after moderation.",
+        message: "Thanks! Your comment will appear after moderation.",
       });
     } catch {
       setStatus({
@@ -104,14 +125,14 @@ export function CommentsSection({
     >
       <h2
         id="comments-heading"
-        className="flex items-center gap-2 font-heading text-2xl font-bold text-foreground"
+        className="flex items-center gap-2 font-heading text-[26px] font-bold text-foreground sm:text-[30px]"
       >
         <MessageSquare className="h-5 w-5 text-primary" aria-hidden="true" />
         <span>Comments &amp; Questions ({comments.length})</span>
       </h2>
 
       {/* Approved Comments List */}
-      <div className="mt-6 space-y-5">
+      <div className="mt-6 space-y-4">
         {topLevel.length === 0 ? (
           <p className="rounded-[12px] border border-border bg-surface p-5 text-sm text-muted">
             No comments yet. Have a question? Ask below!
@@ -119,32 +140,38 @@ export function CommentsSection({
         ) : (
           topLevel.map((comment) => {
             const replies = repliesByParent.get(comment.id) ?? [];
+            const initial = comment.name.trim().charAt(0).toUpperCase() || "?";
             return (
               <div
                 key={comment.id}
                 className="rounded-[12px] border border-border bg-background p-5"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <span className="font-heading text-sm font-bold text-foreground">
-                      {comment.name}
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary-soft font-heading text-sm font-bold text-primary">
+                      {initial}
                     </span>
-                    {comment.is_admin_reply && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-primary">
-                        <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                        Author
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-heading text-sm font-bold text-foreground">
+                        {comment.name}
                       </span>
-                    )}
+                      {comment.is_admin_reply && (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-primary-soft px-2.5 py-0.5 text-xs font-semibold text-primary">
+                          <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                          Author
+                        </span>
+                      )}
+                    </div>
                   </div>
                   <time
                     dateTime={comment.created_at}
-                    className="text-xs text-muted"
+                    className="text-sm text-muted"
                   >
-                    {comment.created_at.slice(0, 10)}
+                    {formatRelativeDate(comment.created_at)}
                   </time>
                 </div>
 
-                <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-foreground sm:text-base">
+                <p className="mt-3 whitespace-pre-line text-base leading-relaxed text-foreground">
                   {comment.content}
                 </p>
 
@@ -156,47 +183,54 @@ export function CommentsSection({
                       .getElementById("comment-form")
                       ?.scrollIntoView({ behavior: "smooth" });
                   }}
-                  className="mt-3 inline-flex min-h-[36px] items-center gap-1.5 text-xs font-semibold text-primary hover:underline cursor-pointer"
+                  className="mt-3 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-primary hover:underline cursor-pointer"
                 >
-                  <Reply className="h-3.5 w-3.5" aria-hidden="true" />
+                  <Reply className="h-4 w-4" aria-hidden="true" />
                   Reply
                 </button>
 
                 {/* 1-Level Nested Replies */}
                 {replies.length > 0 && (
-                  <div className="mt-4 space-y-3 border-l-2 border-border pl-4">
-                    {replies.map((reply) => (
-                      <div
-                        key={reply.id}
-                        className="rounded-[10px] bg-surface p-4"
-                      >
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <div className="flex items-center gap-2">
-                            <span className="font-heading text-sm font-bold text-foreground">
-                              {reply.name}
-                            </span>
-                            {reply.is_admin_reply && (
-                              <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-primary">
-                                <ShieldCheck
-                                  className="h-3.5 w-3.5"
-                                  aria-hidden="true"
-                                />
-                                Author
+                  <div className="mt-3 space-y-3 border-l-2 border-primary/40 pl-4">
+                    {replies.map((reply) => {
+                      const replyInitial =
+                        reply.name.trim().charAt(0).toUpperCase() || "?";
+                      return (
+                        <div
+                          key={reply.id}
+                          className="rounded-[10px] border border-border bg-surface p-4"
+                        >
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <div className="flex items-center gap-2.5">
+                              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary-soft font-heading text-xs font-bold text-primary">
+                                {replyInitial}
                               </span>
-                            )}
+                              <span className="font-heading text-sm font-bold text-foreground">
+                                {reply.name}
+                              </span>
+                              {reply.is_admin_reply && (
+                                <span className="inline-flex items-center gap-1 rounded-full bg-primary-soft px-2.5 py-0.5 text-xs font-semibold text-primary">
+                                  <ShieldCheck
+                                    className="h-3.5 w-3.5"
+                                    aria-hidden="true"
+                                  />
+                                  Author
+                                </span>
+                              )}
+                            </div>
+                            <time
+                              dateTime={reply.created_at}
+                              className="text-sm text-muted"
+                            >
+                              {formatRelativeDate(reply.created_at)}
+                            </time>
                           </div>
-                          <time
-                            dateTime={reply.created_at}
-                            className="text-xs text-muted"
-                          >
-                            {reply.created_at.slice(0, 10)}
-                          </time>
+                          <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-foreground sm:text-base">
+                            {reply.content}
+                          </p>
                         </div>
-                        <p className="mt-1.5 whitespace-pre-line text-sm leading-relaxed text-foreground">
-                          {reply.content}
-                        </p>
-                      </div>
-                    ))}
+                      );
+                    })}
                   </div>
                 )}
               </div>
@@ -212,7 +246,7 @@ export function CommentsSection({
         className="mt-8 rounded-[12px] border border-border bg-surface p-5 sm:p-6"
       >
         <div className="flex items-center justify-between gap-2">
-          <h3 className="font-heading text-lg font-bold text-foreground">
+          <h3 className="font-heading text-[21px] font-bold text-foreground sm:text-[24px]">
             {replyTo
               ? `Reply to ${replyTo.name}`
               : "Leave a Comment or Question"}
@@ -221,14 +255,14 @@ export function CommentsSection({
             <button
               type="button"
               onClick={() => setReplyTo(null)}
-              className="text-xs font-semibold text-danger hover:underline cursor-pointer"
+              className="min-h-[44px] text-sm font-semibold text-danger hover:underline cursor-pointer"
             >
               Cancel Reply
             </button>
           )}
         </div>
 
-        {/* Honeypot (hidden from real users) */}
+        {/* Honeypot */}
         <div className="hidden" aria-hidden="true">
           <label htmlFor="comment-website">Website</label>
           <input
@@ -246,7 +280,7 @@ export function CommentsSection({
           <div>
             <label
               htmlFor="comment-name"
-              className="block text-sm font-medium text-foreground"
+              className="block text-sm font-semibold text-foreground"
             >
               Name <span className="text-danger">*</span>
             </label>
@@ -259,14 +293,14 @@ export function CommentsSection({
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Your name"
-              className="mt-1.5 min-h-[44px] w-full rounded-[8px] border border-border bg-background px-3.5 text-sm text-foreground"
+              className="mt-1.5 min-h-[48px] w-full rounded-[8px] border border-border bg-background px-3.5 text-sm text-foreground placeholder:text-muted"
             />
           </div>
 
           <div>
             <label
               htmlFor="comment-email"
-              className="block text-sm font-medium text-foreground"
+              className="block text-sm font-semibold text-foreground"
             >
               Email (Optional — never shown publicly)
             </label>
@@ -276,7 +310,7 @@ export function CommentsSection({
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="For reply notifications (optional)"
-              className="mt-1.5 min-h-[44px] w-full rounded-[8px] border border-border bg-background px-3.5 text-sm text-foreground"
+              className="mt-1.5 min-h-[48px] w-full rounded-[8px] border border-border bg-background px-3.5 text-sm text-foreground placeholder:text-muted"
             />
           </div>
         </div>
@@ -284,7 +318,7 @@ export function CommentsSection({
         <div className="mt-4">
           <label
             htmlFor="comment-content"
-            className="block text-sm font-medium text-foreground"
+            className="block text-sm font-semibold text-foreground"
           >
             Comment <span className="text-danger">*</span>
           </label>
@@ -297,9 +331,9 @@ export function CommentsSection({
             value={content}
             onChange={(e) => setContent(e.target.value)}
             placeholder="Write your question or feedback (max 1000 characters)..."
-            className="mt-1.5 w-full rounded-[8px] border border-border bg-background p-3.5 text-sm text-foreground"
+            className="mt-1.5 min-h-[112px] w-full rounded-[8px] border border-border bg-background p-3.5 text-sm text-foreground placeholder:text-muted"
           />
-          <p className="mt-1 text-right text-xs text-muted">
+          <p className="mt-1 text-right text-sm text-muted">
             {content.length}/1000
           </p>
         </div>
@@ -307,26 +341,27 @@ export function CommentsSection({
         <TurnstileWidget onVerify={setTurnstileToken} />
 
         {status.type === "success" && (
-          <p className="mt-3 rounded-[8px] border border-green-200 bg-green-50 px-3.5 py-2.5 text-sm font-medium text-success">
-            {status.message}
+          <p className="mt-3 flex items-center gap-2 rounded-[8px] border border-success/30 bg-success-soft px-3.5 py-2.5 text-sm font-medium text-success">
+            <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>{status.message}</span>
           </p>
         )}
 
         {status.type === "error" && (
-          <p className="mt-3 rounded-[8px] border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm font-medium text-danger">
-            {status.message}
+          <p className="mt-3 flex items-center gap-2 rounded-[8px] border border-danger/30 bg-danger-soft px-3.5 py-2.5 text-sm font-medium text-danger">
+            <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>{status.message}</span>
           </p>
         )}
 
-        <button
+        <Button
           type="submit"
-          disabled={status.type === "submitting"}
-          className="mt-4 inline-flex min-h-[44px] items-center justify-center rounded-[8px] bg-primary px-6 text-sm font-semibold text-white hover:bg-primary-hover transition-colors cursor-pointer disabled:opacity-50"
+          loading={status.type === "submitting"}
+          className="mt-4"
         >
           {status.type === "submitting" ? "Submitting..." : "Post Comment"}
-        </button>
+        </Button>
       </form>
     </section>
   );
 }
-

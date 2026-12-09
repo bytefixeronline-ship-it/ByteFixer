@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ThumbsDown, ThumbsUp } from "lucide-react";
+import { CheckCircle2, ThumbsDown, ThumbsUp } from "lucide-react";
 
 interface HelpfulFeedbackProps {
   slug: string;
@@ -41,7 +41,7 @@ export function HelpfulFeedback({ slug }: HelpfulFeedbackProps) {
           setCounts({ yes: data.yes, no: data.no });
         }
       } catch {
-        // API may not be configured yet in local preview
+        // Ignore offline errors
       }
     }
 
@@ -75,27 +75,31 @@ export function HelpfulFeedback({ slug }: HelpfulFeedbackProps) {
   }
 
   return (
-    <div className="mt-8 flex flex-col items-start justify-between gap-4 rounded-[12px] border border-border bg-background p-5 sm:flex-row sm:items-center">
-      <div>
-        <p className="font-heading text-base font-bold text-foreground">
-          Was this guide helpful?
-        </p>
-        <p className="text-sm text-muted">
-          {voted
-            ? "Thank you! Your feedback has been saved."
-            : "Your 1-click feedback helps us write better troubleshooting guides."}
-        </p>
-      </div>
+    <div className="mt-8 rounded-[12px] border border-border bg-surface p-6 text-center">
+      <p className="font-heading text-lg font-bold text-foreground">
+        Was this guide helpful?
+      </p>
 
-      <div className="flex items-center gap-2.5">
+      {voted ? (
+        <p className="mt-2 inline-flex items-center justify-center gap-1.5 rounded-full bg-success-soft px-3.5 py-1 text-sm font-medium text-success">
+          <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+          Thank you! Your feedback has been saved.
+        </p>
+      ) : (
+        <p className="mt-1 text-sm text-muted">
+          Let us know if this solved your problem.
+        </p>
+      )}
+
+      <div className="mt-4 flex items-center justify-center gap-3">
         <button
           type="button"
           disabled={Boolean(voted) || submitting}
           onClick={() => handleVote("yes")}
-          className={`inline-flex min-h-[44px] items-center gap-2 rounded-[8px] border px-4 text-sm font-semibold transition-colors cursor-pointer disabled:cursor-default ${
+          className={`inline-flex min-h-[44px] items-center gap-2 rounded-[8px] border px-5 text-sm font-semibold transition-colors duration-150 cursor-pointer disabled:cursor-default ${
             voted === "yes"
-              ? "border-success bg-success/10 text-success"
-              : "border-border bg-surface text-foreground hover:border-success hover:text-success"
+              ? "border-success bg-success-soft text-success"
+              : "border-border bg-background text-foreground hover:border-success hover:bg-success-soft hover:text-success"
           }`}
         >
           <ThumbsUp className="h-4 w-4" aria-hidden="true" />
@@ -106,10 +110,10 @@ export function HelpfulFeedback({ slug }: HelpfulFeedbackProps) {
           type="button"
           disabled={Boolean(voted) || submitting}
           onClick={() => handleVote("no")}
-          className={`inline-flex min-h-[44px] items-center gap-2 rounded-[8px] border px-4 text-sm font-semibold transition-colors cursor-pointer disabled:cursor-default ${
+          className={`inline-flex min-h-[44px] items-center gap-2 rounded-[8px] border px-5 text-sm font-semibold transition-colors duration-150 cursor-pointer disabled:cursor-default ${
             voted === "no"
-              ? "border-danger bg-danger/10 text-danger"
-              : "border-border bg-surface text-foreground hover:border-danger hover:text-danger"
+              ? "border-danger bg-danger-soft text-danger"
+              : "border-border bg-background text-foreground hover:border-danger hover:bg-danger-soft hover:text-danger"
           }`}
         >
           <ThumbsDown className="h-4 w-4" aria-hidden="true" />
@@ -119,4 +123,3 @@ export function HelpfulFeedback({ slug }: HelpfulFeedbackProps) {
     </div>
   );
 }
-

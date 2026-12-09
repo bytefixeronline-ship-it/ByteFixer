@@ -26,7 +26,7 @@ export function ReadingProgress() {
   return (
     <div
       aria-hidden="true"
-      className="fixed left-0 top-0 z-50 h-1 w-full bg-transparent pointer-events-none"
+      className="fixed left-0 top-0 z-50 h-[3px] w-full bg-transparent pointer-events-none"
     >
       <div
         className="h-full bg-primary transition-[width] duration-75"

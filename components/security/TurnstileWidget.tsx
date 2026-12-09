@@ -56,7 +56,7 @@ export function TurnstileWidget({ onVerify }: TurnstileWidgetProps) {
 
       widgetIdRef.current = window.turnstile.render(containerRef.current, {
         sitekey: siteKey,
-        theme: "light",
+        theme: "auto",
         callback: (token: string) => onVerify(token),
         "expired-callback": () => onVerify(""),
       });

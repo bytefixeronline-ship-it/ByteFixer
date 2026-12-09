@@ -9,7 +9,7 @@ interface PostCardProps {
 
 export function PostCard({ post }: PostCardProps) {
   return (
-    <article className="card-lift group flex flex-col overflow-hidden rounded-[12px] border border-border bg-background shadow-xs hover:border-slate-300 hover:shadow-md">
+    <article className="card-lift group flex flex-col overflow-hidden rounded-[12px] border border-border bg-background shadow-xs hover:border-primary/40 hover:shadow-md">
       <Link
         href={`/blog/${post.slug}`}
         className="relative block aspect-[16/9] w-full overflow-hidden bg-surface"
@@ -19,12 +19,12 @@ export function PostCard({ post }: PostCardProps) {
           alt={post.imageAlt}
           width={800}
           height={450}
-          className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-[1.02]"
+          className="h-full w-full object-cover transition-transform duration-150 group-hover:scale-[1.02]"
         />
       </Link>
 
       <div className="flex flex-1 flex-col p-5">
-        <div className="flex items-center justify-between gap-2 text-xs text-muted">
+        <div className="flex items-center justify-between gap-2 text-sm text-muted">
           <span className="inline-flex items-center gap-1.5">
             <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
             <time dateTime={post.updated}>{post.updated}</time>
@@ -35,10 +35,10 @@ export function PostCard({ post }: PostCardProps) {
           </span>
         </div>
 
-        <h3 className="mt-3 font-heading text-lg font-bold leading-snug text-foreground">
+        <h3 className="mt-3 line-clamp-2 font-heading text-lg font-bold leading-snug text-foreground">
           <Link
             href={`/blog/${post.slug}`}
-            className="hover:text-primary transition-colors"
+            className="hover:text-primary transition-colors duration-150"
           >
             {post.title}
           </Link>
@@ -48,7 +48,7 @@ export function PostCard({ post }: PostCardProps) {
           {post.description}
         </p>
 
-        <div className="mt-4 flex items-center justify-end border-t border-border pt-3 text-xs">
+        <div className="mt-4 flex items-center justify-end border-t border-border pt-3 text-sm">
           <Link
             href={`/blog/${post.slug}`}
             className="font-semibold text-primary hover:underline"

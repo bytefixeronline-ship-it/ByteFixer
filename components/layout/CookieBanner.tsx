@@ -48,7 +48,7 @@ export function CookieBanner() {
       <button
         type="button"
         onClick={accept}
-        className="min-h-[40px] shrink-0 rounded-[8px] bg-primary px-4 text-xs font-semibold text-white hover:bg-primary-hover cursor-pointer sm:text-sm"
+        className="min-h-[44px] shrink-0 rounded-[8px] bg-primary px-4 text-xs font-semibold text-white hover:bg-primary-hover cursor-pointer sm:text-sm"
       >
         Got It
       </button>

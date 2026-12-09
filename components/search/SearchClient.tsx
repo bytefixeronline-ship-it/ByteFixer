@@ -185,7 +185,7 @@ export function SearchClient({ fallbackPosts }: SearchClientProps) {
                     </Link>
                   </h2>
                   <p
-                    className="mt-1.5 text-sm leading-relaxed text-muted [&_mark]:rounded [&_mark]:bg-amber-200/70 [&_mark]:px-1 [&_mark]:text-foreground"
+                    className="mt-1.5 text-sm leading-relaxed text-muted [&_mark]:rounded [&_mark]:bg-warning-soft [&_mark]:px-1 [&_mark]:text-foreground"
                     dangerouslySetInnerHTML={{ __html: item.excerpt }}
                   />
                 </article>

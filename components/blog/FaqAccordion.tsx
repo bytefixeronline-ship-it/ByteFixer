@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDown, HelpCircle } from "lucide-react";
+import { HelpCircle, Minus, Plus } from "lucide-react";
 import type { FaqItem } from "@/lib/posts";
 
 interface FaqAccordionProps {
@@ -20,13 +20,13 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
     >
       <h2
         id="faq-heading"
-        className="flex items-center gap-2 font-heading text-xl font-bold text-foreground sm:text-2xl"
+        className="flex items-center gap-2 font-heading text-[21px] font-bold text-foreground sm:text-[24px]"
       >
         <HelpCircle className="h-5 w-5 text-primary" aria-hidden="true" />
-        <span>Frequently Asked Questions (FAQ)</span>
+        <span>Frequently Asked Questions</span>
       </h2>
 
-      <div className="mt-4 divide-y divide-border rounded-[10px] border border-border bg-background">
+      <div className="mt-4 divide-y divide-border overflow-hidden rounded-[12px] border border-border bg-background">
         {items.map((item, idx) => {
           const isOpen = openIndex === idx;
           return (
@@ -35,18 +35,19 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
                 type="button"
                 onClick={() => setOpenIndex(isOpen ? null : idx)}
                 aria-expanded={isOpen}
-                className="flex min-h-[48px] w-full items-center justify-between gap-4 px-4 py-3.5 text-left font-heading text-base font-semibold text-foreground hover:bg-surface/60 transition-colors cursor-pointer"
+                className="flex min-h-[48px] w-full items-center justify-between gap-4 px-4 py-3.5 text-left font-heading text-base font-semibold text-foreground hover:bg-surface transition-colors duration-150 cursor-pointer"
               >
                 <span>{item.question}</span>
-                <ChevronDown
-                  className={`h-4 w-4 shrink-0 text-muted transition-transform duration-150 ${
-                    isOpen ? "rotate-180" : ""
-                  }`}
-                  aria-hidden="true"
-                />
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center text-muted transition-transform duration-150">
+                  {isOpen ? (
+                    <Minus className="h-4 w-4 text-primary" aria-hidden="true" />
+                  ) : (
+                    <Plus className="h-4 w-4" aria-hidden="true" />
+                  )}
+                </span>
               </button>
               {isOpen && (
-                <div className="px-4 pb-4 text-sm leading-relaxed text-muted sm:text-base">
+                <div className="border-t border-border/60 px-4 py-3.5 text-base leading-relaxed text-muted">
                   {item.answer}
                 </div>
               )}
@@ -57,4 +58,3 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
     </section>
   );
 }
-

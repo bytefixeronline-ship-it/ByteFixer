@@ -9,9 +9,9 @@ export async function Footer() {
 
   return (
     <footer className="border-t border-border bg-surface">
-      <div className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6">
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {/* Brand & About */}
+      <div className="mx-auto max-w-[1200px] px-4 py-10 sm:px-6 sm:py-12">
+        <div className="grid gap-8 md:grid-cols-3">
+          {/* Column 1: Brand + Tagline */}
           <div>
             <Link
               href="/"
@@ -23,25 +23,32 @@ export async function Footer() {
                 alt={SITE_CONFIG.name}
                 width={142}
                 height={34}
-                className="h-8 w-auto"
+                className="h-8 w-auto dark:hidden"
+              />
+              <Image
+                src="/images/logo-dark.png"
+                alt={SITE_CONFIG.name}
+                width={142}
+                height={34}
+                className="hidden h-8 w-auto dark:block"
               />
             </Link>
-            <p className="mt-3 text-sm leading-relaxed text-muted">
+            <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted">
               {SITE_CONFIG.description}
             </p>
           </div>
 
-          {/* Popular Topics */}
+          {/* Column 2: Popular Topics */}
           <div>
             <h2 className="font-heading text-sm font-bold uppercase tracking-wider text-foreground">
               Popular Topics
             </h2>
-            <ul className="mt-3 space-y-2">
+            <ul className="mt-3 space-y-1.5">
               {topTags.map((tag) => (
                 <li key={tag.slug}>
                   <Link
                     href={`/tag/${tag.slug}`}
-                    className="inline-flex min-h-[32px] items-center text-sm text-muted hover:text-primary transition-colors"
+                    className="inline-flex min-h-[40px] items-center text-sm text-muted hover:text-primary transition-colors duration-150"
                   >
                     #{tag.name}
                   </Link>
@@ -50,17 +57,17 @@ export async function Footer() {
             </ul>
           </div>
 
-          {/* Important Pages */}
+          {/* Column 3: Important Links + Newsletter */}
           <div>
             <h2 className="font-heading text-sm font-bold uppercase tracking-wider text-foreground">
               Important Links
             </h2>
-            <ul className="mt-3 space-y-2">
+            <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1">
               {FOOTER_LEGAL_LINKS.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="inline-flex min-h-[32px] items-center text-sm text-muted hover:text-primary transition-colors"
+                    className="inline-flex min-h-[40px] items-center text-sm text-muted hover:text-primary transition-colors duration-150"
                   >
                     {link.label}
                   </Link>
@@ -69,32 +76,28 @@ export async function Footer() {
               <li>
                 <Link
                   href="/request-topic"
-                  className="inline-flex min-h-[32px] items-center text-sm text-muted hover:text-primary transition-colors"
+                  className="inline-flex min-h-[40px] items-center text-sm text-muted hover:text-primary transition-colors duration-150"
                 >
                   Request a Topic
                 </Link>
               </li>
             </ul>
-          </div>
 
-          {/* Newsletter Box */}
-          <div>
-            <h2 className="font-heading text-sm font-bold uppercase tracking-wider text-foreground">
-              Weekly Tech Fixes
-            </h2>
-            <p className="mt-3 text-sm text-muted">
-              Get new step-by-step tech troubleshooting guides straight to your inbox.
-            </p>
-            <Link
-              href="/#newsletter"
-              className="mt-4 inline-flex min-h-[44px] items-center justify-center rounded-[8px] bg-primary px-4 text-sm font-medium text-white hover:bg-primary-hover transition-colors"
-            >
-              Subscribe
-            </Link>
+            <div className="mt-4 border-t border-border pt-4">
+              <p className="text-sm text-muted">
+                Weekly tech fixes in your inbox.
+              </p>
+              <Link
+                href="/#newsletter"
+                className="mt-2.5 inline-flex min-h-[44px] items-center justify-center rounded-[8px] bg-primary px-4 text-sm font-semibold text-white hover:bg-primary-hover transition-colors duration-150"
+              >
+                Subscribe
+              </Link>
+            </div>
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-border pt-6 text-xs text-muted sm:flex-row">
+        <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-border pt-6 text-xs text-muted sm:flex-row">
           <p>
             © {currentYear} {SITE_CONFIG.name} ({SITE_CONFIG.domain}). All rights
             reserved.

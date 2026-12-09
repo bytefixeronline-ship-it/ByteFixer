@@ -269,7 +269,7 @@ export function AdminDashboard({
             {pendingComments.map((c) => (
               <div
                 key={c.id}
-                className="rounded-[12px] border border-amber-200 bg-amber-50/40 p-5"
+                className="rounded-[12px] border border-warning/30 bg-warning-soft p-5"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
                   <span>
@@ -361,7 +361,7 @@ export function AdminDashboard({
               <button
                 type="button"
                 onClick={() => deleteComment(c.id)}
-                className="inline-flex min-h-[36px] shrink-0 items-center gap-1 rounded-[8px] border border-border px-3 text-xs font-medium text-danger hover:bg-red-50 cursor-pointer"
+                className="inline-flex min-h-[36px] shrink-0 items-center gap-1 rounded-[8px] border border-border px-3 text-xs font-medium text-danger hover:bg-danger-soft cursor-pointer"
               >
                 <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                 Delete

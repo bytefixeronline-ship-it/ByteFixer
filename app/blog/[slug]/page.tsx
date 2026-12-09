@@ -127,14 +127,14 @@ async function BlogPostContent({
         <div className="lg:grid lg:grid-cols-[minmax(0,720px)_280px] lg:justify-between lg:gap-10">
           <article data-pagefind-body className="min-w-0">
           {/* H1 Title */}
-          <h1 className="font-heading text-3xl font-extrabold leading-tight text-foreground sm:text-[40px]">
+          <h1 className="font-heading text-[32px] font-extrabold leading-[1.15] tracking-[-0.02em] text-foreground sm:text-[44px]">
             {post.title}
           </h1>
 
           {/* Meta Bar */}
           <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-border pb-5 text-sm text-muted">
             <span className="inline-flex items-center gap-2 font-medium text-foreground">
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-primary/10 text-primary">
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-primary-soft text-primary">
                 <User className="h-4 w-4" aria-hidden="true" />
               </span>
               {post.author}
@@ -156,14 +156,14 @@ async function BlogPostContent({
           {/* Quick Answer Highlighted Box (10-second solution) */}
           {post.quickAnswer && (
             <section
-              aria-label="Quick Answer"
-              className="mt-6 rounded-[12px] border border-blue-200 bg-blue-50/70 p-5"
+              aria-label="Quick Fix"
+              className="mt-6 rounded-[12px] border border-border border-l-4 border-l-primary bg-primary-soft p-5"
             >
-              <div className="flex items-center gap-2 font-heading text-sm font-bold uppercase tracking-wider text-primary">
+              <div className="flex items-center gap-1.5 font-heading text-xs font-bold uppercase tracking-wider text-primary">
                 <Zap className="h-4 w-4" aria-hidden="true" />
-                <span>Quick Answer (10-Second Fix)</span>
+                <span>QUICK FIX</span>
               </div>
-              <p className="mt-2 text-base leading-relaxed text-foreground">
+              <p className="mt-2 text-[17px] leading-relaxed text-foreground">
                 {post.quickAnswer}
               </p>
             </section>
@@ -185,7 +185,7 @@ async function BlogPostContent({
           <TableOfContents headings={post.headings} variant="mobile" />
 
           <div data-pagefind-ignore>
-            <AdSlot label="Advertisement" variant="banner" />
+            <AdSlot label="Advertisement" variant="rectangle" />
           </div>
 
           {/* Article Body */}

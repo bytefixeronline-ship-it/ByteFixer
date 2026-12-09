@@ -1,16 +1,19 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Menu, Search, X } from "lucide-react";
 import { NAV_LINKS, SITE_CONFIG } from "@/lib/site-config";
+import { ThemeToggle } from "@/components/layout/ThemeToggle";
 
 export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const drawerRef = useRef<HTMLElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const router = useRouter();
 
   useEffect(() => {
@@ -18,16 +21,39 @@ export function Header() {
       if (event.key === "Escape") {
         setMobileOpen(false);
         setSearchOpen(false);
+        return;
+      }
+
+      // Trap Tab focus inside mobile drawer when open
+      if (event.key === "Tab" && mobileOpen && drawerRef.current) {
+        const focusables = drawerRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     }
     document.addEventListener("keydown", handleKeyDown);
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
     };
-  }, []);
+  }, [mobileOpen]);
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
+    if (mobileOpen && drawerRef.current) {
+      const closeBtn = drawerRef.current.querySelector<HTMLElement>("button");
+      closeBtn?.focus();
+    }
     return () => {
       document.body.style.overflow = "";
     };
@@ -46,12 +72,12 @@ export function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-xs">
+    <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-4 px-4 sm:px-6">
-        {/* Brand Logo */}
+        {/* Brand Logo (left) */}
         <Link
           href="/"
-          className="flex items-center"
+          className="flex shrink-0 items-center"
           aria-label={SITE_CONFIG.name}
         >
           <Image
@@ -60,28 +86,36 @@ export function Header() {
             width={150}
             height={36}
             priority
-            className="h-8 w-auto sm:h-9"
+            className="h-8 w-auto dark:hidden sm:h-9"
+          />
+          <Image
+            src="/images/logo-dark.png"
+            alt={SITE_CONFIG.name}
+            width={150}
+            height={36}
+            priority
+            className="hidden h-8 w-auto dark:block sm:h-9"
           />
         </Link>
 
-        {/* Desktop Navigation */}
+        {/* Desktop Navigation (center) */}
         <nav
           aria-label="Main navigation"
-          className="hidden items-center gap-1 md:flex"
+          className="hidden items-center justify-center gap-1 md:flex"
         >
           {NAV_LINKS.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="min-h-[44px] inline-flex items-center rounded-[8px] px-3 text-sm font-medium text-muted hover:bg-surface hover:text-foreground transition-colors"
+              className="min-h-[44px] inline-flex items-center rounded-[8px] px-3.5 text-sm font-semibold text-muted hover:bg-surface-2 hover:text-foreground transition-colors duration-150"
             >
               {item.label}
             </Link>
           ))}
         </nav>
 
-        {/* Desktop Search + Mobile Controls */}
-        <div className="flex items-center gap-2">
+        {/* Search + ThemeToggle + Mobile Menu (right) */}
+        <div className="flex items-center gap-1.5">
           <form
             onSubmit={handleSearchSubmit}
             role="search"
@@ -101,7 +135,7 @@ export function Header() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search fixes..."
-                className="h-10 w-56 rounded-[8px] border border-border bg-surface pl-9 pr-3 text-sm text-foreground placeholder:text-muted focus:border-primary focus:bg-background"
+                className="h-10 w-52 rounded-[8px] border border-border bg-surface pl-9 pr-3 text-sm text-foreground placeholder:text-muted focus:border-primary focus:bg-background"
               />
             </div>
           </form>
@@ -111,17 +145,20 @@ export function Header() {
             onClick={() => setSearchOpen((prev) => !prev)}
             aria-label="Toggle search"
             aria-expanded={searchOpen}
-            className="flex h-11 w-11 items-center justify-center rounded-[8px] text-muted hover:bg-surface hover:text-foreground lg:hidden cursor-pointer"
+            className="flex h-11 w-11 items-center justify-center rounded-[8px] text-muted hover:bg-surface-2 hover:text-foreground transition-colors duration-150 lg:hidden cursor-pointer"
           >
             <Search className="h-5 w-5" aria-hidden="true" />
           </button>
 
+          <ThemeToggle />
+
           <button
+            ref={menuButtonRef}
             type="button"
             onClick={() => setMobileOpen(true)}
             aria-label="Open menu"
             aria-expanded={mobileOpen}
-            className="flex h-11 w-11 items-center justify-center rounded-[8px] text-foreground hover:bg-surface md:hidden cursor-pointer"
+            className="flex h-11 w-11 items-center justify-center rounded-[8px] text-foreground hover:bg-surface-2 transition-colors duration-150 md:hidden cursor-pointer"
           >
             <Menu className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -146,11 +183,11 @@ export function Header() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Describe your issue, e.g. phone storage full"
-              className="min-h-[44px] flex-1 rounded-[8px] border border-border bg-background px-3.5 text-sm text-foreground placeholder:text-muted"
+              className="min-h-[48px] flex-1 rounded-[8px] border border-border bg-background px-3.5 text-sm text-foreground placeholder:text-muted"
             />
             <button
               type="submit"
-              className="min-h-[44px] rounded-[8px] bg-primary px-4 text-sm font-medium text-white hover:bg-primary-hover cursor-pointer"
+              className="min-h-[48px] rounded-[8px] bg-primary px-4 text-sm font-semibold text-white hover:bg-primary-hover transition-colors duration-150 cursor-pointer"
             >
               Search
             </button>
@@ -158,46 +195,80 @@ export function Header() {
         </div>
       )}
 
-      {/* Mobile Slide-in Drawer */}
+      {/* Mobile Full-Width Drawer */}
       {mobileOpen && (
         <div className="fixed inset-0 z-50 md:hidden">
           <div
-            className="fixed inset-0 bg-slate-900/40"
+            className="fixed inset-0 bg-black/40"
             onClick={() => setMobileOpen(false)}
             aria-hidden="true"
           />
           <aside
+            ref={drawerRef}
+            role="dialog"
+            aria-modal="true"
             aria-label="Mobile navigation"
-            className="fixed right-0 top-0 flex h-full w-80 max-w-[85vw] flex-col bg-background shadow-xl"
+            className="fixed inset-y-0 right-0 flex w-full flex-col bg-background shadow-xl transition-transform duration-200"
           >
             <div className="flex h-16 items-center justify-between border-b border-border px-4">
-              <span className="font-heading text-lg font-bold text-foreground">
-                {SITE_CONFIG.name}
-              </span>
-              <button
-                type="button"
-                onClick={() => setMobileOpen(false)}
-                aria-label="Close menu"
-                className="flex h-11 w-11 items-center justify-center rounded-[8px] text-muted hover:bg-surface hover:text-foreground cursor-pointer"
-              >
-                <X className="h-5 w-5" aria-hidden="true" />
-              </button>
+              <Image
+                src="/images/logo.png"
+                alt={SITE_CONFIG.name}
+                width={140}
+                height={34}
+                className="h-8 w-auto dark:hidden"
+              />
+              <Image
+                src="/images/logo-dark.png"
+                alt={SITE_CONFIG.name}
+                width={140}
+                height={34}
+                className="hidden h-8 w-auto dark:block"
+              />
+              <div className="flex items-center gap-1">
+                <ThemeToggle />
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    menuButtonRef.current?.focus();
+                  }}
+                  aria-label="Close menu"
+                  className="flex h-11 w-11 items-center justify-center rounded-[8px] text-muted hover:bg-surface-2 hover:text-foreground cursor-pointer"
+                >
+                  <X className="h-5 w-5" aria-hidden="true" />
+                </button>
+              </div>
             </div>
 
-            <div className="flex-1 overflow-y-auto px-4 py-4">
-              <div className="space-y-1">
+            <nav aria-label="Mobile links" className="flex-1 overflow-y-auto px-4 py-5">
+              <div className="space-y-1.5">
                 {NAV_LINKS.map((item) => (
                   <Link
                     key={item.href}
                     href={item.href}
                     onClick={() => setMobileOpen(false)}
-                    className="flex min-h-[44px] items-center rounded-[8px] px-3 text-base font-medium text-foreground hover:bg-surface"
+                    className="flex min-h-[48px] items-center rounded-[8px] px-4 text-base font-semibold text-foreground hover:bg-surface-2 transition-colors duration-150"
                   >
                     {item.label}
                   </Link>
                 ))}
+                <Link
+                  href="/search"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex min-h-[48px] items-center rounded-[8px] px-4 text-base font-semibold text-foreground hover:bg-surface-2 transition-colors duration-150"
+                >
+                  Search Guides
+                </Link>
+                <Link
+                  href="/request-topic"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex min-h-[48px] items-center rounded-[8px] px-4 text-base font-semibold text-foreground hover:bg-surface-2 transition-colors duration-150"
+                >
+                  Request a Topic
+                </Link>
               </div>
-            </div>
+            </nav>
           </aside>
         </div>
       )}

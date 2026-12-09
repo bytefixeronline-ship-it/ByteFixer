@@ -9,29 +9,35 @@ interface ArticleBodyProps {
 export function ArticleBody({ html }: ArticleBodyProps) {
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // Enhance <pre> blocks with a "Copy" button for commands/code snippets
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
 
+    // Ensure lazy loading on inline article images
+    const imgs = container.querySelectorAll("img");
+    imgs.forEach((img) => {
+      if (!img.getAttribute("loading")) {
+        img.setAttribute("loading", "lazy");
+      }
+    });
+
+    // Enhance <pre> blocks with a clearly visible Copy button (44px tap target)
     const preElements = container.querySelectorAll("pre");
     preElements.forEach((pre) => {
       if (pre.querySelector(".copy-code-btn")) return;
 
-      const wrapper = pre.parentElement;
-      if (wrapper && !wrapper.classList.contains("code-block-wrap")) {
-        pre.style.position = "relative";
-      }
+      pre.style.position = "relative";
 
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className =
-        "copy-code-btn absolute right-2.5 top-2.5 rounded-[6px] border border-border bg-background px-2.5 py-1 text-xs font-medium text-foreground shadow-xs hover:bg-surface cursor-pointer";
+        "copy-code-btn absolute right-2 top-2 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[8px] border border-slate-700 bg-slate-800 px-3 text-xs font-semibold text-slate-100 hover:bg-slate-700 transition-colors cursor-pointer";
       btn.textContent = "Copy";
       btn.setAttribute("aria-label", "Copy code snippet");
 
       btn.addEventListener("click", async () => {
-        const codeText = pre.querySelector("code")?.textContent || pre.textContent || "";
+        const codeText =
+          pre.querySelector("code")?.textContent || pre.textContent || "";
         try {
           await navigator.clipboard.writeText(codeText.trim());
           btn.textContent = "Copied!";
@@ -55,4 +61,3 @@ export function ArticleBody({ html }: ArticleBodyProps) {
     />
   );
 }
-

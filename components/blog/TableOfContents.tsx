@@ -25,7 +25,7 @@ export function TableOfContents({ headings, variant }: TableOfContentsProps) {
           }
         }
       },
-      { rootMargin: "-80px 0px -70% 0px", threshold: 0.1 }
+      { rootMargin: "-88px 0px -70% 0px", threshold: 0.1 }
     );
 
     headings.forEach((h) => {
@@ -39,7 +39,7 @@ export function TableOfContents({ headings, variant }: TableOfContentsProps) {
   if (headings.length === 0) return null;
 
   const listMarkup = (
-    <ul className="space-y-1.5 text-sm">
+    <ul className="space-y-1 text-sm">
       {headings.map((heading) => {
         const isActive = activeId === heading.id;
         return (
@@ -50,10 +50,10 @@ export function TableOfContents({ headings, variant }: TableOfContentsProps) {
             <a
               href={`#${heading.id}`}
               onClick={() => setMobileOpen(false)}
-              className={`block rounded-[6px] px-2.5 py-1.5 leading-snug transition-colors ${
+              className={`block min-h-[36px] rounded-[8px] px-2.5 py-1.5 leading-snug transition-colors duration-150 ${
                 isActive
-                  ? "bg-primary/10 font-semibold text-primary"
-                  : "text-muted hover:bg-surface hover:text-foreground"
+                  ? "bg-primary-soft font-semibold text-primary"
+                  : "text-muted hover:bg-surface-2 hover:text-foreground"
               }`}
             >
               {heading.text}
@@ -75,7 +75,7 @@ export function TableOfContents({ headings, variant }: TableOfContentsProps) {
         >
           <span className="inline-flex items-center gap-2">
             <List className="h-4 w-4 text-primary" aria-hidden="true" />
-            Table of Contents
+            On this page
           </span>
           <ChevronDown
             className={`h-4 w-4 text-muted transition-transform duration-150 ${
@@ -95,10 +95,10 @@ export function TableOfContents({ headings, variant }: TableOfContentsProps) {
 
   return (
     <aside className="hidden lg:block">
-      <div className="sticky top-24 rounded-[12px] border border-border bg-background p-5 shadow-xs">
-        <h2 className="flex items-center gap-2 font-heading text-sm font-bold uppercase tracking-wider text-foreground">
+      <div className="sticky top-24 rounded-[12px] border border-border bg-surface p-5">
+        <h2 className="flex items-center gap-2 font-heading text-xs font-bold uppercase tracking-wider text-foreground">
           <List className="h-4 w-4 text-primary" aria-hidden="true" />
-          <span>In This Article</span>
+          <span>On this page</span>
         </h2>
         <nav aria-label="Table of contents" className="mt-3 max-h-[65vh] overflow-y-auto">
           {listMarkup}
@@ -107,4 +107,3 @@ export function TableOfContents({ headings, variant }: TableOfContentsProps) {
     </aside>
   );
 }
-

@@ -18,6 +18,14 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/",
 });
 
+const QUICK_PROBLEMS = [
+  "Wi-Fi not working",
+  "Storage full",
+  "Slow PC",
+  "WhatsApp backup",
+  "Bluetooth",
+];
+
 export default async function HomePage() {
   const [allPosts, allTags] = await Promise.all([getAllPosts(), getAllTags()]);
   const topTags = allTags.slice(0, 8);
@@ -26,13 +34,13 @@ export default async function HomePage() {
     popularPosts.length > 0 ? popularPosts : allPosts.slice(0, 6);
 
   return (
-    <div className="mx-auto max-w-[1200px] px-4 py-8 sm:px-6 sm:py-12">
+    <div className="mx-auto max-w-[1200px] space-y-10 px-4 py-8 sm:px-6 md:space-y-14 md:py-12">
       {/* 1. Hero Section */}
-      <section className="rounded-[12px] border border-border bg-surface px-5 py-10 text-center sm:px-10 sm:py-14">
-        <span className="inline-flex items-center rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
+      <section className="rounded-[12px] border border-border bg-gradient-to-b from-surface to-background px-5 py-10 text-center sm:px-10 sm:py-14">
+        <span className="inline-flex items-center rounded-full bg-primary-soft px-3 py-1 text-xs font-semibold text-primary">
           Clear &amp; Tested Tech Guides
         </span>
-        <h1 className="mx-auto mt-4 max-w-2xl font-heading text-3xl font-extrabold leading-tight text-foreground sm:text-[42px]">
+        <h1 className="mx-auto mt-4 max-w-2xl font-heading text-[32px] font-extrabold leading-[1.15] tracking-[-0.02em] text-foreground sm:text-[44px]">
           {SITE_CONFIG.tagline}
         </h1>
         <p className="mx-auto mt-4 max-w-xl text-base text-muted sm:text-lg">
@@ -63,22 +71,38 @@ export default async function HomePage() {
           </div>
           <button
             type="submit"
-            className="min-h-[48px] rounded-[8px] bg-primary px-6 text-base font-semibold text-white hover:bg-primary-hover transition-colors cursor-pointer"
+            className="min-h-[48px] rounded-[8px] bg-primary px-6 text-base font-semibold text-white hover:bg-primary-hover transition-colors duration-150 cursor-pointer"
           >
             Find Fix
           </button>
         </form>
+
+        {/* Quick problem chips */}
+        <div
+          aria-label="Quick problem searches"
+          className="mx-auto mt-5 flex max-w-2xl flex-wrap items-center justify-center gap-2"
+        >
+          {QUICK_PROBLEMS.map((problem) => (
+            <Link
+              key={problem}
+              href={`/search?q=${encodeURIComponent(problem)}`}
+              className="inline-flex h-9 items-center rounded-full border border-border bg-surface-2 px-3.5 text-sm font-medium text-foreground hover:border-primary/40 hover:bg-primary-soft hover:text-primary transition-colors duration-150"
+            >
+              {problem}
+            </Link>
+          ))}
+        </div>
       </section>
 
       <AdSlot label="Advertisement" variant="banner" />
 
       {/* 2. Popular Topics (Top 8 Tags) */}
       {topTags.length > 0 && (
-        <section aria-labelledby="topics-heading" className="mt-10">
+        <section aria-labelledby="topics-heading">
           <div>
             <h2
               id="topics-heading"
-              className="font-heading text-2xl font-bold text-foreground sm:text-[28px]"
+              className="font-heading text-[26px] font-bold leading-[1.3] text-foreground sm:text-[30px]"
             >
               Popular Topics
             </h2>
@@ -87,7 +111,7 @@ export default async function HomePage() {
             </p>
           </div>
 
-          <div className="mt-5 grid gap-3 grid-cols-2 sm:grid-cols-4">
+          <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {topTags.map((tag) => (
               <Link
                 key={tag.slug}
@@ -98,7 +122,7 @@ export default async function HomePage() {
                   <Hash className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
                   <span className="truncate">{tag.name}</span>
                 </span>
-                <span className="shrink-0 rounded-full bg-surface px-2.5 py-0.5 text-xs font-medium text-muted border border-border">
+                <span className="shrink-0 rounded-full border border-border bg-surface px-2.5 py-0.5 text-xs font-medium text-muted">
                   {tag.count} {tag.count === 1 ? "guide" : "guides"}
                 </span>
               </Link>
@@ -108,11 +132,11 @@ export default async function HomePage() {
       )}
 
       {/* 3. Popular Fixes Section */}
-      <section aria-labelledby="popular-heading" className="mt-10">
+      <section aria-labelledby="popular-heading">
         <div>
           <h2
             id="popular-heading"
-            className="font-heading text-2xl font-bold text-foreground sm:text-[28px]"
+            className="font-heading text-[26px] font-bold leading-[1.3] text-foreground sm:text-[30px]"
           >
             Popular Fixes
           </h2>
@@ -128,12 +152,12 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 3. Latest Articles Section */}
-      <section aria-labelledby="latest-heading" className="mt-14">
+      {/* 4. Latest Articles Section */}
+      <section aria-labelledby="latest-heading">
         <div>
           <h2
             id="latest-heading"
-            className="font-heading text-2xl font-bold text-foreground sm:text-[28px]"
+            className="font-heading text-[26px] font-bold leading-[1.3] text-foreground sm:text-[30px]"
           >
             Latest Articles
           </h2>
@@ -147,13 +171,13 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 4 & 5. Newsletter + Request a Topic */}
-      <section className="mt-14 grid gap-6 lg:grid-cols-2">
+      {/* 5 & 6. Newsletter + Request a Topic */}
+      <section className="grid gap-6 lg:grid-cols-2">
         <div
           id="newsletter"
-          className="rounded-[12px] border border-border bg-background p-6 sm:p-8"
+          className="rounded-[12px] border border-border bg-surface p-6 sm:p-8"
         >
-          <h2 className="font-heading text-xl font-bold text-foreground sm:text-2xl">
+          <h2 className="font-heading text-[21px] font-bold text-foreground sm:text-[24px]">
             Weekly Tech Fixes Newsletter
           </h2>
           <p className="mt-2 text-sm text-muted">
@@ -162,8 +186,8 @@ export default async function HomePage() {
           <NewsletterForm />
         </div>
 
-        <div className="rounded-[12px] border border-border bg-background p-6 sm:p-8">
-          <h2 className="font-heading text-xl font-bold text-foreground sm:text-2xl">
+        <div className="rounded-[12px] border border-border bg-surface p-6 sm:p-8">
+          <h2 className="font-heading text-[21px] font-bold text-foreground sm:text-[24px]">
             Have a Tech Issue? Request a Topic
           </h2>
           <p className="mt-2 text-sm text-muted">

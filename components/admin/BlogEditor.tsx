@@ -257,12 +257,12 @@ export function BlogEditor() {
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
                   {post.draft && (
-                    <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-800">
+                    <span className="rounded-full bg-warning-soft px-2.5 py-0.5 text-xs font-semibold text-warning">
                       Draft
                     </span>
                   )}
                   {post.featured && (
-                    <span className="rounded-full bg-green-100 px-2.5 py-0.5 text-xs font-semibold text-green-800">
+                    <span className="rounded-full bg-success-soft px-2.5 py-0.5 text-xs font-semibold text-success">
                       Featured
                     </span>
                   )}
@@ -297,7 +297,7 @@ export function BlogEditor() {
                 <button
                   type="button"
                   onClick={() => handleDelete(post.slug)}
-                  className="inline-flex min-h-[38px] items-center gap-1 rounded-[8px] border border-border bg-background px-3 text-xs font-medium text-danger hover:bg-red-50 cursor-pointer"
+                  className="inline-flex min-h-[38px] items-center gap-1 rounded-[8px] border border-border bg-background px-3 text-xs font-medium text-danger hover:bg-danger-soft cursor-pointer"
                 >
                   <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                   Delete
@@ -606,7 +606,7 @@ export function BlogEditor() {
       </div>
 
       {status.type === "success" && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-[8px] border border-green-200 bg-green-50 px-4 py-3 text-sm font-medium text-success">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-[8px] border border-success/30 bg-success-soft px-4 py-3 text-sm font-medium text-success">
           <span>{status.message}</span>
           {status.savedSlug && !form.draft && (
             <Link
@@ -621,7 +621,7 @@ export function BlogEditor() {
       )}
 
       {status.type === "error" && (
-        <p className="rounded-[8px] border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-danger">
+        <p className="rounded-[8px] border border-danger/30 bg-danger-soft px-4 py-3 text-sm font-medium text-danger">
           {status.message}
         </p>
       )}

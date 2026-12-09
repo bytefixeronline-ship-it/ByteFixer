@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { AlertCircle, CheckCircle2 } from "lucide-react";
 import { TurnstileWidget } from "@/components/security/TurnstileWidget";
+import { Button } from "@/components/ui/Button";
 
 export function NewsletterForm() {
   const [email, setEmail] = useState("");
@@ -24,13 +26,19 @@ export function NewsletterForm() {
       });
       const data = await res.json();
       if (!res.ok) {
-        setStatus({ type: "error", message: data.error || "Something went wrong." });
+        setStatus({
+          type: "error",
+          message: data.error || "Something went wrong.",
+        });
         return;
       }
       setEmail("");
       setStatus({ type: "success", message: data.message });
     } catch {
-      setStatus({ type: "error", message: "Network error. Please try again." });
+      setStatus({
+        type: "error",
+        message: "Network error. Please try again.",
+      });
     }
   }
 
@@ -58,26 +66,31 @@ export function NewsletterForm() {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="Enter your email address..."
-          className="min-h-[44px] flex-1 rounded-[8px] border border-border bg-surface px-3.5 text-sm text-foreground placeholder:text-muted"
+          className="min-h-[48px] flex-1 rounded-[8px] border border-border bg-background px-3.5 text-sm text-foreground placeholder:text-muted"
         />
-        <button
+        <Button
           type="submit"
-          disabled={status.type === "loading"}
-          className="min-h-[44px] rounded-[8px] bg-primary px-5 text-sm font-semibold text-white hover:bg-primary-hover transition-colors cursor-pointer disabled:opacity-50"
+          loading={status.type === "loading"}
+          className="min-h-[48px] shrink-0"
         >
-          {status.type === "loading" ? "Wait..." : "Subscribe"}
-        </button>
+          {status.type === "loading" ? "Subscribing..." : "Subscribe"}
+        </Button>
       </div>
 
       <TurnstileWidget onVerify={setTurnstileToken} />
 
       {status.type === "success" && (
-        <p className="text-sm font-medium text-success">{status.message}</p>
+        <p className="flex items-center gap-2 rounded-[8px] border border-success/30 bg-success-soft px-3.5 py-2.5 text-sm font-medium text-success">
+          <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>{status.message}</span>
+        </p>
       )}
       {status.type === "error" && (
-        <p className="text-sm font-medium text-danger">{status.message}</p>
+        <p className="flex items-center gap-2 rounded-[8px] border border-danger/30 bg-danger-soft px-3.5 py-2.5 text-sm font-medium text-danger">
+          <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>{status.message}</span>
+        </p>
       )}
     </form>
   );
 }
-

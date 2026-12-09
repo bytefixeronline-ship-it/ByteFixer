@@ -7,6 +7,53 @@ import { getSupabaseAdmin } from "@/lib/supabase";
 const UPLOAD_DIR = path.join(process.cwd(), "public", "images", "posts");
 const MAX_SIZE_BYTES = 5 * 1024 * 1024; // 5 MB
 const BUCKET_NAME = "post-images";
+const CLOUDINARY_FOLDER = "bytefixer/posts";
+
+interface CloudinaryConfig {
+  cloudName: string;
+  apiKey: string;
+  apiSecret: string;
+}
+
+function getCloudinaryConfig(): CloudinaryConfig | null {
+  const cloudName = process.env.CLOUDINARY_CLOUD_NAME?.trim();
+  const apiKey = process.env.CLOUDINARY_API_KEY?.trim();
+  const apiSecret = process.env.CLOUDINARY_API_SECRET?.trim();
+  if (cloudName && apiKey && apiSecret) {
+    return { cloudName, apiKey, apiSecret };
+  }
+
+  const cloudinaryUrl = process.env.CLOUDINARY_URL?.trim();
+  if (cloudinaryUrl?.startsWith("cloudinary://")) {
+    try {
+      const parsed = new URL(cloudinaryUrl);
+      if (parsed.hostname && parsed.username && parsed.password) {
+        return {
+          cloudName: parsed.hostname,
+          apiKey: decodeURIComponent(parsed.username),
+          apiSecret: decodeURIComponent(parsed.password),
+        };
+      }
+    } catch {
+      return null;
+    }
+  }
+
+  return null;
+}
+
+async function sha1Hex(input: string): Promise<string> {
+  const data = new TextEncoder().encode(input);
+  const hashBuffer = await crypto.subtle.digest("SHA-1", data);
+  return Array.from(new Uint8Array(hashBuffer))
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+}
+
+function withAutoFormat(secureUrl: string, ext: string): string {
+  if (ext === "svg") return secureUrl;
+  return secureUrl.replace("/upload/", "/upload/f_auto,q_auto/");
+}
 
 const ALLOWED_TYPES: Record<string, string> = {
   "image/jpeg": "jpg",
@@ -56,9 +103,59 @@ export async function POST(request: Request) {
         .slice(0, 40) || "image";
 
     const fileName = `${baseName}-${Date.now()}.${ext}`;
+    const publicId = `${baseName}-${Date.now()}`;
     const arrayBuffer = await file.arrayBuffer();
 
-    // Try Supabase Storage first in production (or fallback to local public/ in dev)
+    // 1. Prefer Cloudinary when configured (saves Supabase storage & bandwidth)
+    const cloudinary = getCloudinaryConfig();
+    if (cloudinary) {
+      const timestamp = Math.floor(Date.now() / 1000).toString();
+      const signaturePayload = `folder=${CLOUDINARY_FOLDER}&public_id=${publicId}&timestamp=${timestamp}${cloudinary.apiSecret}`;
+      const signature = await sha1Hex(signaturePayload);
+
+      const uploadBody = new FormData();
+      uploadBody.append(
+        "file",
+        new Blob([arrayBuffer], { type: file.type }),
+        fileName
+      );
+      uploadBody.append("api_key", cloudinary.apiKey);
+      uploadBody.append("timestamp", timestamp);
+      uploadBody.append("folder", CLOUDINARY_FOLDER);
+      uploadBody.append("public_id", publicId);
+      uploadBody.append("signature", signature);
+
+      const cloudRes = await fetch(
+        `https://api.cloudinary.com/v1_1/${cloudinary.cloudName}/image/upload`,
+        {
+          method: "POST",
+          body: uploadBody,
+        }
+      );
+
+      const cloudData = (await cloudRes.json()) as {
+        secure_url?: string;
+        error?: { message?: string };
+      };
+
+      if (!cloudRes.ok || !cloudData.secure_url) {
+        return NextResponse.json(
+          {
+            error:
+              cloudData.error?.message ||
+              "Cloudinary image upload failed. Please retry.",
+          },
+          { status: 500 }
+        );
+      }
+
+      return NextResponse.json({
+        success: true,
+        url: withAutoFormat(cloudData.secure_url, ext),
+      });
+    }
+
+    // 2. Try Supabase Storage in production (or fallback to local public/ in dev)
     const supabase = getSupabaseAdmin();
     if (process.env.NODE_ENV !== "development" && supabase) {
       await supabase.storage

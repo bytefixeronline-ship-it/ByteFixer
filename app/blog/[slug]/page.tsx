@@ -13,6 +13,11 @@ import {
   slugifyTag,
 } from "@/lib/posts";
 import { SITE_CONFIG } from "@/lib/site-config";
+import {
+  formatPublishedDate,
+  formatUpdatedMonthYear,
+  isUpdatedAfterPublished,
+} from "@/lib/format";
 import { ArticleBody } from "@/components/blog/ArticleBody";
 import { AdSlot } from "@/components/blog/AdSlot";
 import { ReadingProgress } from "@/components/blog/ReadingProgress";
@@ -141,12 +146,14 @@ async function BlogPostContent({
             </span>
             <span className="inline-flex items-center gap-1.5">
               <Calendar className="h-4 w-4" aria-hidden="true" />
-              <span>Published: {post.date}</span>
+              <span>Published: {formatPublishedDate(post.date)}</span>
             </span>
-            <span className="inline-flex items-center gap-1.5">
-              <RefreshCw className="h-4 w-4" aria-hidden="true" />
-              <span>Updated: {post.updated}</span>
-            </span>
+            {isUpdatedAfterPublished(post.date, post.updated) && (
+              <span className="inline-flex items-center gap-1.5">
+                <RefreshCw className="h-4 w-4" aria-hidden="true" />
+                <span>Updated {formatUpdatedMonthYear(post.updated)}</span>
+              </span>
+            )}
             <span className="inline-flex items-center gap-1.5">
               <Clock className="h-4 w-4" aria-hidden="true" />
               <span>{post.readingTime}</span>

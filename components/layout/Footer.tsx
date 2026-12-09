@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { FOOTER_LEGAL_LINKS, SITE_CONFIG } from "@/lib/site-config";
 import { getAllTags } from "@/lib/posts";
+import { formatTagLabel } from "@/lib/format";
 
 export async function Footer() {
   const currentYear = 2026;
@@ -43,21 +44,21 @@ export async function Footer() {
             <h2 className="font-heading text-sm font-bold uppercase tracking-wider text-foreground">
               Popular Topics
             </h2>
-            <ul className="mt-3 space-y-1.5">
+            <ul className="mt-3 space-y-1">
               {topTags.map((tag) => (
                 <li key={tag.slug}>
                   <Link
                     href={`/tag/${tag.slug}`}
-                    className="inline-flex min-h-[40px] items-center text-sm text-muted hover:text-primary transition-colors duration-150"
+                    className="inline-flex min-h-[44px] items-center text-sm text-muted hover:text-primary transition-colors duration-150"
                   >
-                    #{tag.name}
+                    {formatTagLabel(tag.slug)}
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Column 3: Important Links + Newsletter */}
+          {/* Column 3: Important Links */}
           <div>
             <h2 className="font-heading text-sm font-bold uppercase tracking-wider text-foreground">
               Important Links
@@ -67,7 +68,7 @@ export async function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="inline-flex min-h-[40px] items-center text-sm text-muted hover:text-primary transition-colors duration-150"
+                    className="inline-flex min-h-[44px] items-center text-sm text-muted hover:text-primary transition-colors duration-150"
                   >
                     {link.label}
                   </Link>
@@ -76,24 +77,12 @@ export async function Footer() {
               <li>
                 <Link
                   href="/request-topic"
-                  className="inline-flex min-h-[40px] items-center text-sm text-muted hover:text-primary transition-colors duration-150"
+                  className="inline-flex min-h-[44px] items-center text-sm text-muted hover:text-primary transition-colors duration-150"
                 >
                   Request a Topic
                 </Link>
               </li>
             </ul>
-
-            <div className="mt-4 border-t border-border pt-4">
-              <p className="text-sm text-muted">
-                Weekly tech fixes in your inbox.
-              </p>
-              <Link
-                href="/#newsletter"
-                className="mt-2.5 inline-flex min-h-[44px] items-center justify-center rounded-[8px] bg-primary px-4 text-sm font-semibold text-white hover:bg-primary-hover transition-colors duration-150"
-              >
-                Subscribe
-              </Link>
-            </div>
           </div>
         </div>
 

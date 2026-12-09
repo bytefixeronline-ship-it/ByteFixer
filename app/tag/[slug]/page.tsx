@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronRight } from "lucide-react";
 import { getAllTags, getPostsByTag } from "@/lib/posts";
+import { formatTagLabel } from "@/lib/format";
 import { LatestArticlesGrid } from "@/components/blog/LatestArticlesGrid";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildPageMetadata, generateBreadcrumbJsonLd } from "@/lib/seo";
@@ -58,12 +59,14 @@ async function TagContent({
     notFound();
   }
 
+  const tagLabel = formatTagLabel(slug);
+
   return (
     <div className="mx-auto max-w-[1200px] px-4 py-8 sm:px-6 sm:py-12">
       <JsonLd
         data={generateBreadcrumbJsonLd([
           { name: "Home", url: "/" },
-          { name: `#${slug}`, url: `/tag/${slug}` },
+          { name: tagLabel, url: `/tag/${slug}` },
         ])}
       />
       <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-1.5 text-sm text-muted">
@@ -71,12 +74,12 @@ async function TagContent({
           Home
         </Link>
         <ChevronRight className="h-4 w-4" aria-hidden="true" />
-        <span className="font-medium text-foreground">#{slug}</span>
+        <span className="font-medium text-foreground">{tagLabel}</span>
       </nav>
 
       <header className="rounded-[12px] border border-border bg-surface p-6 sm:p-8">
         <h1 className="font-heading text-3xl font-extrabold text-foreground sm:text-4xl">
-          Tag: #{slug}
+          {tagLabel}
         </h1>
         <p className="mt-2 text-sm text-muted">
           {posts.length} {posts.length === 1 ? "article" : "articles"} tagged with #{slug}.

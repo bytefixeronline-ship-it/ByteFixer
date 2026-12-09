@@ -9,6 +9,10 @@ export function AdSlot({
   variant = "banner",
   className = "",
 }: AdSlotProps) {
+  if (process.env.NEXT_PUBLIC_ADS_ENABLED !== "true") {
+    return null;
+  }
+
   const heightClass =
     variant === "rectangle" ? "min-h-[280px]" : "min-h-[90px]";
 

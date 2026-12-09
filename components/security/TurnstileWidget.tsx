@@ -28,6 +28,7 @@ export function TurnstileWidget({ onVerify }: TurnstileWidgetProps) {
   const [siteKey, setSiteKey] = useState<string>(
     process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || ""
   );
+  const [rendered, setRendered] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const widgetIdRef = useRef<string | null>(null);
 
@@ -60,6 +61,7 @@ export function TurnstileWidget({ onVerify }: TurnstileWidgetProps) {
         callback: (token: string) => onVerify(token),
         "expired-callback": () => onVerify(""),
       });
+      setRendered(true);
     }
 
     if (window.turnstile) {
@@ -85,11 +87,17 @@ export function TurnstileWidget({ onVerify }: TurnstileWidgetProps) {
       if (widgetIdRef.current && window.turnstile) {
         window.turnstile.remove(widgetIdRef.current);
         widgetIdRef.current = null;
+        setRendered(false);
       }
     };
   }, [siteKey, onVerify]);
 
   if (!siteKey) return null;
 
-  return <div ref={containerRef} className="my-2 min-h-[65px]" />;
+  return (
+    <div
+      ref={containerRef}
+      className={rendered ? "mt-3 min-h-[65px]" : ""}
+    />
+  );
 }

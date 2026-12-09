@@ -43,7 +43,7 @@ export function NewsletterForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="mt-5 space-y-3">
+    <form onSubmit={handleSubmit} className="mt-4">
       <div className="hidden" aria-hidden="true">
         <input
           type="text"
@@ -80,13 +80,13 @@ export function NewsletterForm() {
       <TurnstileWidget onVerify={setTurnstileToken} />
 
       {status.type === "success" && (
-        <p className="flex items-center gap-2 rounded-[8px] border border-success/30 bg-success-soft px-3.5 py-2.5 text-sm font-medium text-success">
+        <p className="mt-3 flex items-center gap-2 rounded-[8px] border border-success/30 bg-success-soft px-3.5 py-2.5 text-sm font-medium text-success">
           <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span>{status.message}</span>
         </p>
       )}
       {status.type === "error" && (
-        <p className="flex items-center gap-2 rounded-[8px] border border-danger/30 bg-danger-soft px-3.5 py-2.5 text-sm font-medium text-danger">
+        <p className="mt-3 flex items-center gap-2 rounded-[8px] border border-danger/30 bg-danger-soft px-3.5 py-2.5 text-sm font-medium text-danger">
           <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span>{status.message}</span>
         </p>

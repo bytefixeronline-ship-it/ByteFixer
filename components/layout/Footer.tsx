@@ -9,8 +9,8 @@ export async function Footer() {
   const topTags = (await getAllTags()).slice(0, 4);
 
   return (
-    <footer className="border-t border-border bg-surface">
-      <div className="mx-auto max-w-[1200px] px-4 py-10 sm:px-6 sm:py-12">
+    <footer className="mt-12 border-t border-border bg-surface">
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12">
         <div className="grid gap-8 md:grid-cols-3">
           {/* Column 1: Brand + Tagline */}
           <div>

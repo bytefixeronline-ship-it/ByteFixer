@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { Hash, Search } from "lucide-react";
+import { TrendingUp } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { getAllPosts, getAllTags } from "@/lib/posts";
-import { formatTagLabel } from "@/lib/format";
-import { PostCard } from "@/components/blog/PostCard";
-import { LatestArticlesGrid } from "@/components/blog/LatestArticlesGrid";
+import {
+  formatPublishedDate,
+  formatTagLabel,
+} from "@/lib/format";
+import { EditorialFeed } from "@/components/blog/EditorialFeed";
 import { NewsletterForm } from "@/components/forms/NewsletterForm";
 import { TopicRequestForm } from "@/components/forms/TopicRequestForm";
 import { buildPageMetadata } from "@/lib/seo";
@@ -18,198 +21,216 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/",
 });
 
-const QUICK_PROBLEMS = [
-  "Wi-Fi not working",
-  "Storage full",
-  "Slow PC",
-  "WhatsApp backup",
-  "Bluetooth",
-];
-
 export default async function HomePage() {
   const [allPosts, allTags] = await Promise.all([getAllPosts(), getAllTags()]);
-  const qualifiedTags = allTags.filter((tag) => tag.count >= 2);
-  const topTags = qualifiedTags.length >= 3 ? qualifiedTags.slice(0, 8) : [];
-
-  const featuredPosts = allPosts.filter((p) => p.featured);
-  const showPopularFixes = featuredPosts.length >= 3 && allPosts.length >= 6;
-  const displayPopular = showPopularFixes ? featuredPosts.slice(0, 6) : [];
-  const popularSlugs = new Set(displayPopular.map((p) => p.slug));
-  const latestPosts = showPopularFixes
-    ? allPosts.filter((p) => !popularSlugs.has(p.slug))
-    : allPosts;
+  const leadPost =
+    allPosts.find((p) => p.featured) ?? allPosts[0] ?? null;
+  const trendingPosts = allPosts
+    .filter((p) => p.slug !== leadPost?.slug)
+    .slice(0, 3);
+  const feedPosts =
+    allPosts.length > 3
+      ? allPosts.filter((p) => p.slug !== leadPost?.slug)
+      : allPosts;
+  const topTags = allTags.slice(0, 8);
 
   return (
-    <div className="mx-auto max-w-[1200px] space-y-10 px-4 py-8 sm:px-6 md:space-y-14 md:py-12">
-      {/* 1. Hero Section */}
-      <section className="rounded-[12px] border border-border bg-gradient-to-b from-surface via-surface/60 to-background px-5 py-12 text-center sm:px-10 sm:py-16">
-        <span className="inline-flex items-center rounded-full bg-primary-soft px-3 py-1 text-xs font-semibold text-primary">
-          Step-by-Step Tech Guides
-        </span>
-        <h1 className="mx-auto mt-4 max-w-2xl font-heading text-[32px] font-extrabold leading-[1.15] tracking-[-0.02em] text-foreground sm:text-[44px]">
-          {SITE_CONFIG.tagline}
-        </h1>
-        <p className="mx-auto mt-4 max-w-xl text-base text-muted sm:text-lg">
-          {SITE_CONFIG.description}
-        </p>
-
-        <form
-          action="/search"
-          method="GET"
-          role="search"
-          className="mx-auto mt-7 flex max-w-xl flex-col gap-2.5 sm:flex-row"
+    <div className="mx-auto flex max-w-7xl flex-col gap-10 px-4 py-8 sm:px-6 md:gap-12 md:py-10">
+      {/* Asymmetric 2-Column Editorial Hero */}
+      {leadPost && (
+        <section
+          aria-label="Featured and Trending"
+          className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12"
         >
-          <label htmlFor="hero-search" className="sr-only">
-            Search your tech problem
-          </label>
-          <div className="relative flex-1">
-            <Search
-              className="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-muted"
-              aria-hidden="true"
-            />
-            <input
-              id="hero-search"
-              name="q"
-              type="search"
-              placeholder="Search an issue, e.g. phone storage full"
-              className="min-h-[48px] w-full rounded-[8px] border border-border bg-background pl-11 pr-4 text-base text-foreground placeholder:text-muted"
-            />
-          </div>
-          <button
-            type="submit"
-            className="min-h-[48px] rounded-[8px] bg-primary px-6 text-base font-semibold text-white hover:bg-primary-hover transition-colors duration-150 cursor-pointer"
-          >
-            Find Fix
-          </button>
-        </form>
-
-        {/* Quick problem chips */}
-        <div
-          aria-label="Quick problem searches"
-          className="mx-auto mt-5 flex max-w-2xl flex-wrap items-center justify-center gap-2"
-        >
-          {QUICK_PROBLEMS.map((problem) => (
+          {/* Lead Story (8 columns) */}
+          <article className="group flex flex-col justify-between overflow-hidden rounded-[10px] border border-border bg-card transition-colors duration-150 hover:border-primary lg:col-span-8">
             <Link
-              key={problem}
-              href={`/search?q=${encodeURIComponent(problem)}`}
-              className="inline-flex h-9 items-center rounded-full border border-border bg-surface-2 px-3.5 text-sm font-medium text-foreground hover:border-primary/40 hover:bg-primary-soft hover:text-primary transition-colors duration-150"
+              href={`/blog/${leadPost.slug}`}
+              className="block overflow-hidden bg-surface"
             >
-              {problem}
+              <Image
+                src={leadPost.image}
+                alt={leadPost.imageAlt || leadPost.title}
+                width={960}
+                height={540}
+                priority
+                className="h-56 w-full object-cover transition-transform duration-200 group-hover:scale-[1.01] sm:h-72 md:h-80"
+              />
             </Link>
-          ))}
-        </div>
-      </section>
 
-      {/* 2. Popular Topics (Top 8 Tags, shown only when >= 3 tags have 2+ guides) */}
-      {topTags.length > 0 && (
-        <section aria-labelledby="topics-heading">
-          <div>
-            <h2
-              id="topics-heading"
-              className="font-heading text-[26px] font-bold leading-[1.3] text-foreground sm:text-[30px]"
-            >
-              Popular Topics
-            </h2>
-            <p className="mt-1 text-sm text-muted">
-              Browse troubleshooting guides by topic.
-            </p>
-          </div>
+            <div className="flex flex-col gap-4 p-6 md:p-8">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs font-semibold uppercase tracking-wider text-primary">
+                  Featured Guide
+                </span>
+                <span className="font-mono text-xs text-muted tabular-nums">
+                  {formatPublishedDate(leadPost.date)} · {leadPost.readingTime}
+                </span>
+              </div>
 
-          <div className="mt-5 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
-            {topTags.map((tag) => (
-              <Link
-                key={tag.slug}
-                href={`/tag/${tag.slug}`}
-                className="card-lift flex min-h-[44px] items-center justify-between gap-2.5 rounded-[12px] border border-border bg-background px-4 py-3 shadow-xs hover:border-primary/50 hover:shadow-md"
-              >
-                <span className="inline-flex items-center gap-1.5 font-heading text-sm font-bold text-foreground sm:text-base">
-                  <Hash className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-                  <span>{formatTagLabel(tag.slug)}</span>
-                </span>
-                <span className="shrink-0 rounded-full border border-border bg-surface px-2.5 py-0.5 text-xs font-medium text-muted">
-                  {tag.count} {tag.count === 1 ? "guide" : "guides"}
-                </span>
-              </Link>
-            ))}
-          </div>
+              <h1 className="font-heading text-[30px] font-bold leading-[1.16] tracking-[-0.02em] text-foreground md:text-[42px]">
+                <Link
+                  href={`/blog/${leadPost.slug}`}
+                  className="hover:text-primary transition-colors duration-150"
+                >
+                  {leadPost.title}
+                </Link>
+              </h1>
+
+              <p className="max-w-prose text-base leading-relaxed text-muted">
+                {leadPost.description}
+              </p>
+
+              <div className="flex items-center justify-between gap-4 border-t border-border pt-3">
+                <div className="flex flex-col">
+                  <span className="text-sm font-semibold text-foreground">
+                    {leadPost.author}
+                  </span>
+                  <span className="text-xs text-muted">
+                    {leadPost.tags[0]
+                      ? formatTagLabel(leadPost.tags[0])
+                      : "Troubleshooting"}
+                  </span>
+                </div>
+
+                <Link
+                  href={`/blog/${leadPost.slug}`}
+                  className="inline-flex min-h-[44px] items-center rounded-full border border-border bg-surface px-4 text-xs font-semibold text-foreground hover:border-primary hover:text-primary transition-colors duration-150"
+                >
+                  Read Guide →
+                </Link>
+              </div>
+            </div>
+          </article>
+
+          {/* Trending Briefs (4 columns) */}
+          <aside
+            aria-label="Trending Guides"
+            className="flex flex-col justify-between gap-5 rounded-[10px] border border-border bg-surface p-6 lg:col-span-4"
+          >
+            <div className="flex items-center justify-between border-b border-border pb-4">
+              <div className="flex items-center gap-2">
+                <TrendingUp
+                  className="h-5 w-5 text-accent"
+                  aria-hidden="true"
+                />
+                <h2 className="font-heading text-xl font-bold text-foreground">
+                  Trending Now
+                </h2>
+              </div>
+              <span className="font-mono text-[11px] text-muted">
+                Top fixes
+              </span>
+            </div>
+
+            <div className="flex flex-1 flex-col justify-between divide-y divide-border">
+              {(trendingPosts.length > 0 ? trendingPosts : [leadPost]).map(
+                (post, index) => (
+                  <article
+                    key={post.slug}
+                    className="flex flex-col gap-1.5 py-4 first:pt-0 last:pb-0"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span
+                        className={`text-xs font-semibold ${
+                          index % 2 === 0 ? "text-accent" : "text-primary"
+                        }`}
+                      >
+                        {post.tags[0]
+                          ? formatTagLabel(post.tags[0])
+                          : "Tech Guide"}
+                      </span>
+                      <span className="font-mono text-[11px] text-muted tabular-nums">
+                        {post.readingTime}
+                      </span>
+                    </div>
+                    <h3 className="font-sans text-base font-semibold leading-snug text-foreground">
+                      <Link
+                        href={`/blog/${post.slug}`}
+                        className="hover:text-primary transition-colors duration-150"
+                      >
+                        {post.title}
+                      </Link>
+                    </h3>
+                    <span className="text-xs text-muted">
+                      {post.author} · {formatPublishedDate(post.date)}
+                    </span>
+                  </article>
+                )
+              )}
+            </div>
+          </aside>
         </section>
       )}
 
-      {/* 3. Popular Fixes Section (only when >= 3 featured AND >= 6 total posts) */}
-      {showPopularFixes && (
-        <section aria-labelledby="popular-heading">
-          <div>
-            <h2
-              id="popular-heading"
-              className="font-heading text-[26px] font-bold leading-[1.3] text-foreground sm:text-[30px]"
-            >
-              Popular Fixes
-            </h2>
-            <p className="mt-1 text-sm text-muted">
-              Quick solutions for the most commonly searched tech problems.
-            </p>
-          </div>
-
-          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {displayPopular.map((post) => (
-              <PostCard key={post.slug} post={post} />
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* 4. Latest Articles Section */}
-      <section aria-labelledby="latest-heading">
-        <div>
-          <h2
-            id="latest-heading"
-            className="font-heading text-[26px] font-bold leading-[1.3] text-foreground sm:text-[30px]"
-          >
-            Latest Articles
-          </h2>
-          <p className="mt-1 text-sm text-muted">
-            Step-by-step troubleshooting guides and practical software fixes.
-          </p>
+      {/* Main Feed + Sticky Right Sidebar */}
+      <section
+        id="feed"
+        className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12"
+      >
+        {/* Left/Main Feed Column (8 columns) */}
+        <div className="lg:col-span-8">
+          <EditorialFeed posts={feedPosts} tags={allTags.slice(0, 5)} />
         </div>
 
-        <div className="mt-6">
-          <LatestArticlesGrid posts={latestPosts} initialCount={9} />
-        </div>
-
-        <div className="mt-6 flex justify-center">
-          <Link
-            href="/search"
-            className="inline-flex min-h-[44px] items-center justify-center rounded-[8px] border border-border bg-background px-5 text-sm font-semibold text-foreground hover:border-primary/50 hover:bg-surface transition-colors duration-150"
-          >
-            View all articles
-          </Link>
-        </div>
-      </section>
-
-      {/* 5 & 6. Newsletter + Request a Topic */}
-      <section className="grid gap-6 lg:grid-cols-2">
-        <div
-          id="newsletter"
-          className="rounded-[12px] border border-border bg-surface p-5 sm:p-6"
+        {/* Sticky Right Sidebar (4 columns) */}
+        <aside
+          aria-label="Newsletter, Topic Request and Topics"
+          className="flex flex-col gap-6 lg:sticky lg:top-24 lg:col-span-4"
         >
-          <h2 className="font-heading text-[21px] font-bold text-foreground sm:text-[24px]">
-            Weekly Tech Fixes Newsletter
-          </h2>
-          <p className="mt-1.5 text-sm text-muted">
-            Get our best troubleshooting guides once a week. No spam, ever.
-          </p>
-          <NewsletterForm />
-        </div>
+          {/* Newsletter Card */}
+          <article
+            id="newsletter"
+            className="rounded-[10px] border border-border bg-surface p-6"
+          >
+            <header className="flex flex-col gap-1">
+              <span className="text-xs font-semibold uppercase tracking-wider text-primary">
+                Weekly Digest
+              </span>
+              <h2 className="font-heading text-lg font-bold text-foreground">
+                ByteFixer Weekly Dispatch
+              </h2>
+              <p className="text-sm text-muted">
+                Practical troubleshooting guides once a week. Zero fluff, no spam.
+              </p>
+            </header>
+            <NewsletterForm />
+          </article>
 
-        <div className="rounded-[12px] border border-border bg-surface p-5 sm:p-6">
-          <h2 className="font-heading text-[21px] font-bold text-foreground sm:text-[24px]">
-            Have a Tech Issue? Request a Topic
-          </h2>
-          <p className="mt-1.5 text-sm text-muted">
-            Tell us about your phone, PC, or app problem and we will write a step-by-step guide for it.
-          </p>
-          <TopicRequestForm />
-        </div>
+          {/* Request a Topic Card */}
+          <article className="rounded-[10px] border border-border bg-card p-6">
+            <h2 className="font-heading text-lg font-bold text-foreground">
+              Request a Tech Topic
+            </h2>
+            <p className="mt-1 text-sm text-muted">
+              Stuck on a phone, PC, or app error? Tell us and we will write a guide.
+            </p>
+            <TopicRequestForm />
+          </article>
+
+          {/* Explore Topics */}
+          {topTags.length > 0 && (
+            <article className="rounded-[10px] border border-border bg-card p-6">
+              <h2 className="font-heading text-lg font-bold text-foreground">
+                Explore Topics
+              </h2>
+              <div className="mt-4 flex flex-wrap gap-2">
+                {topTags.map((tag) => (
+                  <Link
+                    key={tag.slug}
+                    href={`/tag/${tag.slug}`}
+                    className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-surface px-3.5 py-1 text-xs font-semibold text-muted hover:bg-primary-soft hover:text-on-primary-soft transition-colors duration-150"
+                  >
+                    <span>{formatTagLabel(tag.slug)}</span>
+                    <span className="font-mono text-[11px] opacity-75">
+                      ({tag.count})
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </article>
+          )}
+        </aside>
       </section>
     </div>
   );

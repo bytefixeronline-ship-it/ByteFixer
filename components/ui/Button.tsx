@@ -7,9 +7,9 @@ type Size = "sm" | "md" | "lg";
 
 const variantClasses: Record<Variant, string> = {
   primary:
-    "bg-primary text-white hover:bg-primary-hover border border-transparent shadow-xs",
+    "bg-primary text-on-primary hover:bg-primary-hover border border-transparent shadow-xs",
   secondary:
-    "bg-background text-foreground border border-border hover:bg-surface-2 hover:border-primary/40",
+    "bg-card text-foreground border border-border hover:bg-surface hover:border-primary hover:text-primary",
   ghost:
     "bg-transparent text-muted hover:text-foreground hover:bg-surface-2 border border-transparent",
 };
@@ -21,7 +21,7 @@ const sizeClasses: Record<Size, string> = {
 };
 
 const baseClasses =
-  "inline-flex items-center justify-center gap-2 rounded-[8px] font-semibold transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2 disabled:opacity-50 disabled:cursor-not-allowed";
+  "inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2 disabled:opacity-50 disabled:cursor-not-allowed";
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: Variant;

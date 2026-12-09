@@ -183,7 +183,7 @@ export function AdminDashboard({
 
           <button
             type="submit"
-            className="min-h-[44px] w-full rounded-[8px] bg-primary px-4 text-sm font-semibold text-white hover:bg-primary-hover cursor-pointer"
+            className="min-h-[44px] w-full rounded-[8px] bg-primary px-4 text-sm font-semibold text-on-primary hover:bg-primary-hover cursor-pointer"
           >
             Login
           </button>
@@ -226,7 +226,7 @@ export function AdminDashboard({
           onClick={() => setActiveTab("blogs")}
           className={`inline-flex min-h-[44px] items-center gap-2 rounded-[8px] px-4 text-sm font-semibold transition-colors cursor-pointer ${
             activeTab === "blogs"
-              ? "bg-primary text-white"
+              ? "bg-primary text-on-primary"
               : "border border-border bg-background text-foreground hover:bg-surface"
           }`}
         >
@@ -239,7 +239,7 @@ export function AdminDashboard({
           onClick={() => setActiveTab("comments")}
           className={`inline-flex min-h-[44px] items-center gap-2 rounded-[8px] px-4 text-sm font-semibold transition-colors cursor-pointer ${
             activeTab === "comments"
-              ? "bg-primary text-white"
+              ? "bg-primary text-on-primary"
               : "border border-border bg-background text-foreground hover:bg-surface"
           }`}
         >
@@ -292,7 +292,7 @@ export function AdminDashboard({
                   <button
                     type="button"
                     onClick={() => setReplyingTo(c.id)}
-                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[8px] bg-primary px-3.5 text-xs font-semibold text-white cursor-pointer"
+                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[8px] bg-primary px-3.5 text-xs font-semibold text-on-primary cursor-pointer"
                   >
                     <Reply className="h-3.5 w-3.5" aria-hidden="true" />
                     Reply &amp; Approve
@@ -320,7 +320,7 @@ export function AdminDashboard({
                       <button
                         type="button"
                         onClick={() => submitReply(c)}
-                        className="min-h-[40px] rounded-[8px] bg-primary px-4 text-xs font-semibold text-white cursor-pointer"
+                        className="min-h-[40px] rounded-[8px] bg-primary px-4 text-xs font-semibold text-on-primary cursor-pointer"
                       >
                         Send Reply
                       </button>

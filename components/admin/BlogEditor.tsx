@@ -241,7 +241,7 @@ export function BlogEditor() {
           <button
             type="button"
             onClick={startNewPost}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-[8px] bg-primary px-4 text-sm font-semibold text-white hover:bg-primary-hover cursor-pointer"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-[8px] bg-primary px-4 text-sm font-semibold text-on-primary hover:bg-primary-hover cursor-pointer"
           >
             <FilePlus2 className="h-4 w-4" aria-hidden="true" />
             New Article Likhein
@@ -629,7 +629,7 @@ export function BlogEditor() {
       <button
         type="submit"
         disabled={status.type === "saving"}
-        className="min-h-[48px] rounded-[8px] bg-primary px-6 text-sm font-semibold text-white hover:bg-primary-hover cursor-pointer disabled:opacity-50"
+        className="min-h-[48px] rounded-[8px] bg-primary px-6 text-sm font-semibold text-on-primary hover:bg-primary-hover cursor-pointer disabled:opacity-50"
       >
         {status.type === "saving"
           ? "Saving..."

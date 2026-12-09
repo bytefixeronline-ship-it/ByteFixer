@@ -128,12 +128,12 @@ export function SearchClient({ fallbackPosts }: SearchClientProps) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search an issue, e.g. phone storage full..."
-            className="min-h-[48px] w-full rounded-[8px] border border-border bg-background pl-11 pr-4 text-base text-foreground placeholder:text-muted"
+            className="min-h-[48px] w-full rounded-full border border-border bg-card pl-11 pr-4 text-base text-foreground placeholder:text-muted"
           />
         </div>
         <button
           type="submit"
-          className="min-h-[48px] rounded-[8px] bg-primary px-6 text-base font-semibold text-white hover:bg-primary-hover transition-colors cursor-pointer"
+          className="min-h-[48px] rounded-full bg-primary px-6 text-base font-semibold text-on-primary hover:bg-primary-hover transition-colors cursor-pointer"
         >
           Search
         </button>
@@ -202,7 +202,7 @@ export function SearchClient({ fallbackPosts }: SearchClientProps) {
                 </p>
                 <Link
                   href="/request-topic"
-                  className="mt-4 inline-flex min-h-[44px] items-center rounded-[8px] bg-primary px-5 text-sm font-semibold text-white hover:bg-primary-hover"
+                  className="mt-4 inline-flex min-h-[44px] items-center rounded-full bg-primary px-5 text-sm font-semibold text-on-primary hover:bg-primary-hover"
                 >
                   Request a Topic
                 </Link>

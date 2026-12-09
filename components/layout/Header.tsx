@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Menu, Search, X } from "lucide-react";
+import { Menu, PenSquare, Search, X } from "lucide-react";
 import { NAV_LINKS, SITE_CONFIG } from "@/lib/site-config";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 
@@ -72,8 +72,8 @@ export function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-4 px-4 sm:px-6">
+    <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
         {/* Brand Logo (left) */}
         <Link
           href="/"
@@ -135,22 +135,30 @@ export function Header() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search fixes..."
-                className="h-10 w-52 rounded-[8px] border border-border bg-surface pl-9 pr-3 text-sm text-foreground placeholder:text-muted focus:border-primary focus:bg-background"
+                className="h-10 w-56 rounded-full border border-border bg-surface pl-9 pr-4 text-sm text-foreground placeholder:text-muted focus:border-primary focus:bg-card"
               />
             </div>
           </form>
+
+          <ThemeToggle />
+
+          <Link
+            href="/request-topic"
+            className="hidden md:inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-primary px-4 text-sm font-semibold text-on-primary hover:bg-primary-hover transition-colors duration-150"
+          >
+            <PenSquare className="h-4 w-4" aria-hidden="true" />
+            <span>Request a Fix</span>
+          </Link>
 
           <button
             type="button"
             onClick={() => setSearchOpen((prev) => !prev)}
             aria-label="Toggle search"
             aria-expanded={searchOpen}
-            className="flex h-11 w-11 items-center justify-center rounded-[8px] text-muted hover:bg-surface-2 hover:text-foreground transition-colors duration-150 lg:hidden cursor-pointer"
+            className="flex h-11 w-11 items-center justify-center rounded-full text-muted hover:bg-surface-2 hover:text-foreground transition-colors duration-150 lg:hidden cursor-pointer"
           >
             <Search className="h-5 w-5" aria-hidden="true" />
           </button>
-
-          <ThemeToggle />
 
           <button
             ref={menuButtonRef}
@@ -183,11 +191,11 @@ export function Header() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Describe your issue, e.g. phone storage full"
-              className="min-h-[48px] flex-1 rounded-[8px] border border-border bg-background px-3.5 text-sm text-foreground placeholder:text-muted"
+              className="min-h-[48px] flex-1 rounded-full border border-border bg-card px-4 text-sm text-foreground placeholder:text-muted"
             />
             <button
               type="submit"
-              className="min-h-[48px] rounded-[8px] bg-primary px-4 text-sm font-semibold text-white hover:bg-primary-hover transition-colors duration-150 cursor-pointer"
+              className="min-h-[48px] rounded-full bg-primary px-5 text-sm font-semibold text-on-primary hover:bg-primary-hover transition-colors duration-150 cursor-pointer"
             >
               Search
             </button>

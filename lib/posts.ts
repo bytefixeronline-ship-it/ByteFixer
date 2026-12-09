@@ -167,7 +167,8 @@ interface SupabasePostRow {
   faq: FaqItem[] | null;
   featured: boolean;
   draft: boolean;
-  content_html: string;
+  content?: string | null;
+  content_html: string | null;
   headings: HeadingItem[] | null;
   reading_time: string;
 }
@@ -255,14 +256,23 @@ export async function getPostBySlug(slug: string): Promise<Post | null> {
       const { data } = await supabase
         .from("posts")
         .select(
-          "slug, title, description, tags, date, updated, author, image, image_alt, quick_answer, faq, featured, draft, content_html, headings, reading_time"
+          "slug, title, description, tags, date, updated, author, image, image_alt, quick_answer, faq, featured, draft, content, content_html, headings, reading_time"
         )
         .eq("slug", slug)
         .eq("draft", false)
         .maybeSingle();
 
       if (data) {
-        return mapSupabaseRowToPost(data as SupabasePostRow);
+        const row = data as SupabasePostRow;
+        const post = mapSupabaseRowToPost(row);
+        if (!post.contentHtml.trim() && row.content?.trim()) {
+          const compiled = await compileMarkdown(row.content);
+          post.contentHtml = compiled.contentHtml;
+          if (post.headings.length === 0) {
+            post.headings = compiled.headings;
+          }
+        }
+        return post;
       }
     }
   } catch {

@@ -188,6 +188,11 @@ async function BlogPostContent({
             />
           </figure>
 
+          {/* Compact Share Buttons */}
+          <div data-pagefind-ignore>
+            <ShareButtons title={post.title} url={postUrl} />
+          </div>
+
           {/* Mobile Collapsible TOC */}
           <TableOfContents headings={post.headings} variant="mobile" />
 
@@ -206,11 +211,6 @@ async function BlogPostContent({
           {/* Helpful Feedback */}
           <div data-pagefind-ignore>
             <HelpfulFeedback slug={post.slug} />
-          </div>
-
-          {/* Share Buttons */}
-          <div data-pagefind-ignore>
-            <ShareButtons title={post.title} url={postUrl} />
           </div>
 
           {/* Tags */}

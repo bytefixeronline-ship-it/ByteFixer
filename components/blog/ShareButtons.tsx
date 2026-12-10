@@ -70,43 +70,38 @@ export function ShareButtons({ title, url }: ShareButtonsProps) {
   }
 
   return (
-    <div className="mt-6 rounded-[12px] border border-border bg-surface p-4 sm:p-5">
-      <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
+    <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-border bg-surface px-4 py-2.5">
+      <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted">
         <Share2 className="h-4 w-4 text-primary" aria-hidden="true" />
-        <span>Found this helpful? Share it:</span>
+        <span>Share</span>
       </div>
 
-      <div className="mt-3 flex flex-wrap gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         {links.map((item) => (
           <a
             key={item.name}
             href={item.href}
             target="_blank"
             rel="noopener noreferrer"
+            title={`Share on ${item.name}`}
             aria-label={`Share on ${item.name}`}
-            className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-[8px] px-3 sm:px-4 text-sm font-semibold transition-colors duration-150 ${item.cls}`}
+            className={`inline-flex h-10 w-10 items-center justify-center rounded-full transition-transform duration-150 hover:-translate-y-0.5 ${item.cls}`}
           >
             {item.icon}
-            <span className="hidden sm:inline">{item.name}</span>
           </a>
         ))}
 
         <button
           type="button"
           onClick={handleCopy}
-          aria-label="Copy link"
-          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-[8px] border border-border bg-background px-3 sm:px-4 text-sm font-semibold text-foreground hover:bg-surface-2 transition-colors duration-150 cursor-pointer"
+          title={copied ? "Link copied!" : "Copy link"}
+          aria-label={copied ? "Link copied" : "Copy link"}
+          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card text-foreground hover:border-primary hover:text-primary transition-colors duration-150 cursor-pointer"
         >
           {copied ? (
-            <>
-              <Check className="h-4 w-4 text-success" aria-hidden="true" />
-              <span className="hidden sm:inline">Copied!</span>
-            </>
+            <Check className="h-4 w-4 text-success" aria-hidden="true" />
           ) : (
-            <>
-              <Copy className="h-4 w-4" aria-hidden="true" />
-              <span className="hidden sm:inline">Copy Link</span>
-            </>
+            <Copy className="h-4 w-4" aria-hidden="true" />
           )}
         </button>
       </div>

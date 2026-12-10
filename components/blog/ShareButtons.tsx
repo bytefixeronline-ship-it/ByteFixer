@@ -69,6 +69,20 @@ export function ShareButtons({ title, url }: ShareButtonsProps) {
     }
   }
 
+  async function handleNativeShare() {
+    if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+      try {
+        await navigator.share({ title, url });
+        return;
+      } catch (err) {
+        if (err instanceof Error && err.name === "AbortError") {
+          return;
+        }
+      }
+    }
+    await handleCopy();
+  }
+
   return (
     <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-border bg-surface px-4 py-2.5">
       <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted">
@@ -90,6 +104,16 @@ export function ShareButtons({ title, url }: ShareButtonsProps) {
             {item.icon}
           </a>
         ))}
+
+        <button
+          type="button"
+          onClick={handleNativeShare}
+          title="Share via other apps"
+          aria-label="Share via other apps"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-primary text-on-primary hover:bg-primary-hover transition-transform duration-150 hover:-translate-y-0.5 cursor-pointer"
+        >
+          <Share2 className="h-4 w-4" aria-hidden="true" />
+        </button>
 
         <button
           type="button"

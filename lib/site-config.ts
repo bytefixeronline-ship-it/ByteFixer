@@ -9,6 +9,9 @@ export const SITE_CONFIG = {
     name: "ByteFixer Team",
     bio: "Tech writers and troubleshooters sharing clear, tested guides for phone, laptop, and everyday software issues worldwide.",
   },
+  social: {
+    facebook: "https://www.facebook.com/profile.php?id=61576030033066",
+  },
 } as const;
 
 export const NAV_LINKS = [

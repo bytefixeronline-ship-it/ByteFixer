@@ -8,6 +8,9 @@ export interface BreadcrumbItem {
 }
 
 export function absoluteUrl(path: string): string {
+  if (/^https?:\/\//i.test(path)) {
+    return path;
+  }
   const cleanBase = SITE_CONFIG.url.replace(/\/+$/, "");
   const cleanPath = path.startsWith("/") ? path : `/${path}`;
   return `${cleanBase}${cleanPath}`;
@@ -72,6 +75,7 @@ export function generateOrganizationJsonLd() {
     url: SITE_CONFIG.url,
     logo: absoluteUrl("/images/logo.png"),
     description: SITE_CONFIG.description,
+    sameAs: [SITE_CONFIG.social.facebook],
   };
 }
 

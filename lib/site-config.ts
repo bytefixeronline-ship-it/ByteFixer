@@ -7,7 +7,7 @@ export const SITE_CONFIG = {
     "Simple, step-by-step tech & software troubleshooting guides for phone, PC, and everyday apps. Fix your tech problem in 10 seconds.",
   author: {
     name: "ByteFixer Team",
-    bio: "Tech writers and troubleshooters sharing clear, tested guides for phone, laptop, and everyday software issues worldwide.",
+    bio: "Tech writers and troubleshooters sharing clear, step-by-step guides for phone, laptop, and everyday software issues worldwide.",
   },
   social: {
     facebook: "https://www.facebook.com/profile.php?id=61576030033066",

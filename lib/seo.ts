@@ -52,8 +52,8 @@ export function buildPageMetadata({
       images: [
         {
           url: ogImage,
-          width: image ? 800 : 1024,
-          height: image ? 450 : 537,
+          width: image ? 1200 : 1024,
+          height: image ? 675 : 537,
           alt: title,
         },
       ],

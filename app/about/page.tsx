@@ -31,7 +31,7 @@ export default function AboutPage() {
 
         <h2>Why Simple, Direct Guides?</h2>
         <p>
-          Too many tech articles bury a 2-minute fix under pages of filler. Every guide on {SITE_CONFIG.name} starts with a highlighted <strong>Quick Answer</strong> followed by tested, easy-to-follow steps.
+          Too many tech articles bury a 2-minute fix under pages of filler. Every guide on {SITE_CONFIG.name} starts with a highlighted <strong>Quick Answer</strong> followed by clear, step-by-step instructions.
         </p>
 
         <p>

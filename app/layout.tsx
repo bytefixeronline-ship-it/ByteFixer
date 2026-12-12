@@ -74,8 +74,9 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const analyticsId = process.env.NEXT_PUBLIC_ANALYTICS_ID;
-  const isGa = analyticsId?.startsWith("G-");
+  const rawAnalyticsId = process.env.NEXT_PUBLIC_ANALYTICS_ID?.trim() || "";
+  const analyticsId = rawAnalyticsId.replace(/^["']+|["']+$/g, "").trim();
+  const isGa = /^G-[A-Z0-9]+$/i.test(analyticsId);
 
   return (
     <html
